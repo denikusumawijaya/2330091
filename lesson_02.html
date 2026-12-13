@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operasi Hitung Cerdas (2)</title>
+<meta name="claude:search" content="Materi interaktif matematika berbahasa Indonesia tentang operasi hitung cerdas: sifat komutatif, asosiatif, distributif, trik kali 5, 25, 125, kali 9, 99, 999, kali 11, selisih kuadrat, dan kuadrat berakhiran 5. Siswa membaca penjelasan singkat lalu langsung mengerjakan 100 soal latihan dengan kotak jawaban dan pembahasan yang bisa dibuka. Tampilan cerah biru dan kuning seperti buku latihan, dengan modal aturan kelas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8fc,#0f1630);--card:light-dark(#fff,#18214a);--ink:light-dark(#141a33,#eef1ff);--mute:light-dark(#525a7a,#aab3d9);--blue:#1f3a93;--blue2:light-dark(#e6ebfb,#22306a);--yel:#ffd84a;--yel2:light-dark(#fff6cf,#3a3416);--cor:#ff5a3c;--ok:light-dark(#0d7a5f,#5fe0b8);--line:light-dark(#dfe3f0,#2c3870)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.katex{font-size:1.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:28px 0 34px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.hero h1{font-size:clamp(34px,6vw,52px);font-weight:700}
+.btn{border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:800}
+.by{background:var(--yel);color:#141a33}
+.score{background:rgba(255,255,255,.12);border-radius:999px;padding:10px 16px;font-weight:800}
+.score b{color:var(--yel);font-size:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:26px}
+.tiles a{display:block;text-decoration:none;color:#141a33;background:#fff;border-radius:18px;padding:16px 16px 14px;transition:transform .15s}
+.tiles a:hover{transform:translateY(-3px)}
+.tiles a:nth-child(odd){background:var(--yel)}
+.tiles small{display:block;font-weight:800;color:#525a7a;font-size:13px}
+.tiles strong{display:block;font-family:Fredoka;font-size:19px;margin:2px 0 8px}
+.tiles .f{font-size:18px}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div class="top">
+   <h1>Operasi Hitung Cerdas (2)</h1>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <span class="score">Benar: <b id="sc">0</b> / 100</span>
+    <button class="btn by" id="openRules">Aturan Kelas</button>
+   </div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+ </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--blue2);min-height:40px;display:flex;align-items:center}
+nav a.on{background:var(--blue);color:#fff}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav><div class="wrap" id="nav"></div></nav>
+
+<style>
+section{padding:40px 0 10px;border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:18px}
+.sh .tag{background:var(--cor);color:#fff;border-radius:8px;padding:3px 10px;font-weight:800;font-size:14px}
+.sh h2{font-size:clamp(28px,4.5vw,40px);color:var(--ink)}
+.sh p{margin:0;color:var(--mute);font-weight:700}
+.learn{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;background:var(--card);border-radius:20px;padding:20px 22px;border:1px solid var(--line);max-width:860px}
+.learn p{margin:8px 0}
+.rule{background:var(--blue2);border-radius:14px;padding:12px 16px;margin:8px 0;line-height:1.9;overflow-x:auto}
+.ex{background:var(--yel2);border-radius:14px;padding:12px 16px;margin:8px 0;line-height:1.9;overflow-x:auto}
+.tip{border:2px dashed var(--cor);border-radius:14px;padding:12px 16px;margin:8px 0;line-height:1.8;overflow-x:auto}
+.why{color:var(--mute);font-size:15px}
+.how{margin:6px 0;padding-left:22px}
+.c{text-align:center;font-size:19px}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0}
+.pairs div{background:var(--blue2);border-radius:12px;padding:10px 12px;font-size:15px}
+.pairs .pl{display:block;font-weight:800;color:var(--cor);font-size:13px}
+.tb{border-collapse:collapse;margin:8px 0;width:100%;max-width:460px}
+.tb th,.tb td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}
+.tb th{font-size:14px;color:var(--mute)}
+.dg{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
+.dg i{font-style:normal;font-family:Fredoka;font-weight:700;font-size:24px;min-width:50px;height:50px;padding:0 10px;display:grid;place-items:center;border-radius:12px;background:var(--blue);color:#fff}
+.dg i.mid{background:var(--yel);color:#141a33}
+.dg em{font-style:normal;font-size:24px;font-weight:800;color:var(--cor);padding:0 6px}
+.line{display:flex;justify-content:center;gap:0;margin:6px 0;position:relative}
+.line span,.line b{width:80px;text-align:center;padding:6px 0;border-top:4px solid var(--blue);font-weight:800}
+.line b{color:var(--cor);font-size:20px}
+</style>
+
+<style>
+.lh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:28px 0 12px}
+.lh h3{font-size:24px}
+.lh span{font-weight:800;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px;padding-bottom:30px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.pc.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.qn{display:flex;align-items:center;gap:10px}
+.qn small{background:var(--blue);color:#fff;font-weight:800;border-radius:8px;padding:2px 9px;font-size:13px;flex:none}
+.qn .m{font-size:19px;overflow-x:auto;padding:2px 0}
+.ans{display:flex;gap:8px}
+.ans input{flex:1;font:inherit;font-size:16px;padding:9px 12px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.ans button{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;padding:0 16px;min-height:44px}
+.fb{font-weight:800;font-size:15px;min-height:1px}
+.fb.y{color:var(--ok)}.fb.n{color:var(--cor)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:800;color:var(--blue);list-style:none;min-height:32px;display:flex;align-items:center;gap:6px}
+:root[data-theme=dark] summary{color:var(--yel)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) summary{color:var(--yel)}}
+summary::before{content:"▸";transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+summary::-webkit-details-marker{display:none}
+details ol{margin:8px 0 2px;padding-left:22px;line-height:1.9}
+details li{overflow-x:auto}
+.ansk{margin-top:6px;background:var(--yel2);border-radius:10px;padding:6px 12px;font-weight:800}
+</style>
+<main id="main"></main>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(10,14,35,.6);display:none;place-items:center;padding:18px;z-index:20}
+.modal.show{display:grid}
+.box{background:var(--card);color:var(--ink);border-radius:24px;max-width:460px;width:100%;padding:26px 24px 22px;border-top:10px solid var(--yel)}
+.box h2{font-size:30px;margin-bottom:14px}
+.box ol{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:10px}
+.box li{display:flex;gap:12px;align-items:center;background:var(--blue2);border-radius:14px;padding:12px 14px;font-weight:700}
+.box li b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:Fredoka}
+.box .btn{width:100%;background:var(--blue);color:#fff}
+footer{padding:26px 0 40px;text-align:center;color:var(--mute);font-weight:700}
+footer button{background:var(--blue2);color:var(--ink)}
+</style>
+<div class="modal show" id="rules" role="dialog" aria-modal="true" aria-labelledby="rt">
+ <div class="box">
+  <h2 id="rt">Aturan Kelas</h2>
+  <ol>
+   <li><b>1</b>Berbicara secara bergantian</li>
+   <li><b>2</b>Meminta izin jika ingin meninggalkan kelas</li>
+   <li><b>3</b>Menyalakan kamera dan microphone jika diperlukan</li>
+  </ol>
+  <button class="btn" id="closeRules">Siap, mulai belajar!</button>
+ </div>
+</div>
+
+<footer><div class="wrap">Math Tutoring by Deni · <button class="btn" id="reset">Ulangi semua latihan</button></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const D = [{"id": "wu1", "tag": "Warm Up 1", "title": "Tukar & Kelompokkan", "sub": "Sifat komutatif dan asosiatif", "body": "\n<div class=\"rule\"><b>Komutatif (boleh ditukar)<\/b><br>$a+b=b+a \\qquad a\\times b=b\\times a$<\/div>\n<div class=\"rule\"><b>Asosiatif (boleh dikelompokkan)<\/b><br>$(a+b)+c=a+(b+c) \\qquad (a\\times b)\\times c=a\\times(b\\times c)$<\/div>\n<p><b>Kuncinya:<\/b> tukar urutan supaya bilangan yang “bersahabat” bertemu, lalu kelompokkan agar hasilnya bilangan bulat (10, 100, 1.000, …).<\/p>\n<div class=\"pairs\">\n <div><b class=\"pl\">Penjumlahan<\/b>satuan berjumlah 10<br>$37+63=100$<\/div>\n <div><b class=\"pl\">Kali<\/b>$2\\times5=10$<\/div>\n <div><b class=\"pl\">Kali<\/b>$4\\times25=100$<\/div>\n <div><b class=\"pl\">Kali<\/b>$8\\times125=1.000$<\/div>\n<\/div>\n<div class=\"ex\"><b>Contoh<\/b><br>$25\\times37\\times4=(25\\times4)\\times37=100\\times37=3.700$<\/div>\n", "probs": [{"q": "37+48+63", "a": 148, "s": ["Cari pasangan yang satuannya berjumlah 10: $7+3=10$, jadi $37$ berpasangan dengan $63$.", "Tukar dan kelompokkan: $(37+63)+48$", "$37+63=100$", "$100+48=148$"]}, {"q": "125+79+75", "a": 279, "s": ["$125$ dan $75$ bersahabat (satuan $5+5=10$).", "$(125+75)+79=200+79$", "$=279$"]}, {"q": "256+187+44+13", "a": 500, "s": ["Pasangan pertama: $256+44$ (satuan $6+4=10$).", "Pasangan kedua: $187+13$ (satuan $7+3=10$).", "$(256+44)+(187+13)=300+200$", "$=500$"]}, {"q": "25\\times17\\times4", "a": 1700, "s": ["Pasangan sahabat: $25\\times4=100$.", "$(25\\times4)\\times17=100\\times17$", "$=1.700$"]}, {"q": "2\\times39\\times50", "a": 3900, "s": ["Pasangan sahabat: $2\\times50=100$.", "$(2\\times50)\\times39=100\\times39$", "$=3.900$"]}, {"q": "125\\times23\\times8", "a": 23000, "s": ["Pasangan sahabat: $125\\times8=1.000$.", "$(125\\times8)\\times23=1.000\\times23$", "$=23.000$"]}, {"q": "4\\times7\\times25\\times3", "a": 2100, "s": ["Kelompokkan $4\\times25=100$ dan $7\\times3=21$.", "$(4\\times25)\\times(7\\times3)=100\\times21$", "$=2.100$"]}, {"q": "998+455+2", "a": 1455, "s": ["$998$ tinggal butuh $2$ untuk menjadi $1.000$.", "$(998+2)+455=1.000+455$", "$=1.455$"]}, {"q": "5\\times13\\times20\\times7", "a": 9100, "s": ["Kelompokkan $5\\times20=100$ dan $13\\times7=91$.", "$(5\\times20)\\times(13\\times7)=100\\times91$", "$=9.100$"]}, {"q": "1+2+3+\\cdots+20", "a": 210, "s": ["Pasangkan ujung dengan ujung: $1+20,\\ 2+19,\\ 3+18,\\ \\dots,\\ 10+11$.", "Setiap pasangan berjumlah $21$.", "Banyak pasangan: $20\\div2=10$.", "$10\\times21=210$"]}]}, {"id": "wu2", "tag": "Warm Up 2", "title": "Keluarkan Faktor yang Sama", "sub": "Sifat distributif", "body": "\n<div class=\"rule\"><b>Distributif<\/b><br>$a\\times b+a\\times c=a\\times(b+c)$<br>$a\\times b-a\\times c=a\\times(b-c)$<\/div>\n<ol class=\"how\">\n <li>Cari bilangan yang muncul di <b>setiap<\/b> suku.<\/li>\n <li>Keluarkan bilangan itu ke depan.<\/li>\n <li>Hitung sisanya di dalam kurung — biasanya jadi bilangan bulat.<\/li>\n<\/ol>\n<div class=\"ex\"><b>Contoh<\/b><br>$37\\times64+37\\times36=37\\times(64+36)=37\\times100=3.700$<\/div>\n<div class=\"tip\"><b>Hati-hati:<\/b> bilangan yang berdiri sendiri artinya dikali 1. Jadi $99\\times46+46=46\\times99+46\\times1$.<\/div>\n", "probs": [{"q": "37\\times64+37\\times36", "a": 3700, "s": ["Faktor yang sama: $37$.", "$37\\times(64+36)=37\\times100$", "$=3.700$"]}, {"q": "58\\times73+42\\times73", "a": 7300, "s": ["Faktor yang sama: $73$.", "$73\\times(58+42)=73\\times100$", "$=7.300$"]}, {"q": "125\\times17-125\\times9", "a": 1000, "s": ["Faktor yang sama: $125$.", "$125\\times(17-9)=125\\times8$", "$=1.000$"]}, {"q": "99\\times46+46", "a": 4600, "s": ["Ingat $46=46\\times1$.", "$46\\times99+46\\times1=46\\times(99+1)$", "$=46\\times100=4.600$"]}, {"q": "24\\times87+24\\times13", "a": 2400, "s": ["Faktor yang sama: $24$.", "$24\\times(87+13)=24\\times100$", "$=2.400$"]}, {"q": "65\\times101-65", "a": 6500, "s": ["Ingat $65=65\\times1$.", "$65\\times(101-1)=65\\times100$", "$=6.500$"]}, {"q": "13\\times27+13\\times73-13\\times50", "a": 650, "s": ["Faktor yang sama di ketiga suku: $13$.", "$13\\times(27+73-50)=13\\times50$", "$=650$"]}, {"q": "2.026\\times35+2.026\\times65", "a": 202600, "s": ["Faktor yang sama: $2.026$.", "$2.026\\times(35+65)=2.026\\times100$", "$=202.600$"]}, {"q": "48\\times19+52\\times19", "a": 1900, "s": ["Faktor yang sama: $19$.", "$19\\times(48+52)=19\\times100$", "$=1.900$"]}, {"q": "32\\times45+45\\times68", "a": 4500, "s": ["Tukar dulu: $45\\times68=68\\times45$ (komutatif).", "Faktor yang sama: $45$.", "$45\\times(32+68)=45\\times100$", "$=4.500$"]}]}, {"id": "t1", "tag": "Topik 1", "title": "Kali 5, 25, 125", "sub": "Ubah jadi kali 10, 100, 1.000", "body": "\n<p>Karena $5=10\\div2$, $\\ 25=100\\div4$, dan $125=1.000\\div8$, kita bisa mengganti perkalian yang sulit dengan perkalian yang mudah.<\/p>\n<table class=\"tb\">\n<tr><th>Soal<\/th><th>Ganti dengan<\/th><\/tr>\n<tr><td>$\\times5$<\/td><td>$\\times10$, lalu $\\div2$<\/td><\/tr>\n<tr><td>$\\times25$<\/td><td>$\\times100$, lalu $\\div4$<\/td><\/tr>\n<tr><td>$\\times125$<\/td><td>$\\times1.000$, lalu $\\div8$<\/td><\/tr>\n<tr><td>$\\div5$<\/td><td>$\\times2$, lalu $\\div10$<\/td><\/tr>\n<tr><td>$\\div25$<\/td><td>$\\times4$, lalu $\\div100$<\/td><\/tr>\n<tr><td>$\\div125$<\/td><td>$\\times8$, lalu $\\div1.000$<\/td><\/tr>\n<\/table>\n<div class=\"ex\"><b>Contoh<\/b><br>$46\\times5=460\\div2=230$<br>$36\\times25=3.600\\div4=900$<br>$48\\times125=48.000\\div8=6.000$<\/div>\n<div class=\"tip\"><b>Tips:<\/b> kalau bilangannya habis dibagi 4 (atau 8), bagi dulu baru tambahkan nol. $36\\times25=(36\\div4)\\times100=9\\times100=900$.<\/div>\n", "probs": [{"q": "46\\times5", "a": 230, "s": ["$\\times5$ sama dengan $\\times10$ lalu $\\div2$.", "$46\\times10=460$", "$460\\div2=230$"]}, {"q": "87\\times5", "a": 435, "s": ["$87\\times10=870$", "$870\\div2=435$"]}, {"q": "4.268\\times5", "a": 21340, "s": ["$4.268\\times10=42.680$", "$42.680\\div2=21.340$"]}, {"q": "680\\div5", "a": 136, "s": ["$\\div5$ sama dengan $\\times2$ lalu $\\div10$.", "$680\\times2=1.360$", "$1.360\\div10=136$"]}, {"q": "36\\times25", "a": 900, "s": ["$\\times25$ sama dengan $\\times100$ lalu $\\div4$.", "$36\\times100=3.600$", "$3.600\\div4=900$"]}, {"q": "84\\times25", "a": 2100, "s": ["$84\\times100=8.400$", "$8.400\\div4=2.100$"]}, {"q": "25\\times47", "a": 1175, "s": ["$47\\times100=4.700$", "$4.700\\div4$: pecah jadi $4.400\\div4=1.100$ dan $300\\div4=75$.", "$1.100+75=1.175$"]}, {"q": "132\\times25", "a": 3300, "s": ["$132\\div4=33$ (habis dibagi 4, bagi dulu).", "$33\\times100=3.300$"]}, {"q": "1.500\\div25", "a": 60, "s": ["$\\div25$ sama dengan $\\times4$ lalu $\\div100$.", "$1.500\\times4=6.000$", "$6.000\\div100=60$"]}, {"q": "48\\times125", "a": 6000, "s": ["$\\times125$ sama dengan $\\times1.000$ lalu $\\div8$.", "$48\\div8=6$", "$6\\times1.000=6.000$"]}, {"q": "125\\times72", "a": 9000, "s": ["$72\\div8=9$", "$9\\times1.000=9.000$"]}, {"q": "125\\times36", "a": 4500, "s": ["$36\\times1.000=36.000$", "$36.000\\div8=4.500$"]}, {"q": "2.000\\div125", "a": 16, "s": ["$\\div125$ sama dengan $\\times8$ lalu $\\div1.000$.", "$2.000\\times8=16.000$", "$16.000\\div1.000=16$"]}, {"q": "32\\times125\\times25", "a": 100000, "s": ["Pecah $32=8\\times4$ supaya ada pasangan sahabat.", "$(8\\times125)\\times(4\\times25)=1.000\\times100$", "$=100.000$"]}, {"q": "25\\times25\\times16", "a": 10000, "s": ["Pecah $16=4\\times4$.", "$(25\\times4)\\times(25\\times4)=100\\times100$", "$=10.000$"]}, {"q": "5\\times25\\times125\\times64", "a": 1000000, "s": ["Pecah $64=2\\times4\\times8$.", "$(5\\times2)\\times(25\\times4)\\times(125\\times8)$", "$=10\\times100\\times1.000=1.000.000$"]}]}, {"id": "t2", "tag": "Topik 2", "title": "Kali 9, 99, 999", "sub": "Bulatkan, lalu kurangi", "body": "\n<p>$9=10-1$, $\\ 99=100-1$, $\\ 999=1.000-1$. Jadi kalikan dengan bilangan bulatnya dulu, lalu <b>kurangi satu kali bilangan itu<\/b>.<\/p>\n<div class=\"rule\">$a\\times9=a\\times10-a$<br>$a\\times99=a\\times100-a$<br>$a\\times999=a\\times1.000-a$<\/div>\n<div class=\"ex\"><b>Contoh<\/b><br>$37\\times9=370-37=333$<br>$45\\times99=4.500-45=4.455$<br>$36\\times999=36.000-36=35.964$<\/div>\n<div class=\"tip\"><b>Bonus:<\/b> trik ini juga berlaku untuk bilangan lain yang dekat bilangan bulat. $47\\times98=47\\times100-47\\times2=4.700-94=4.606$. Untuk penjumlahan: $99+999=(100-1)+(1.000-1)=1.100-2=1.098$.<\/div>\n", "probs": [{"q": "37\\times9", "a": 333, "s": ["$9=10-1$, jadi $37\\times9=37\\times10-37$.", "$=370-37$", "$=333$"]}, {"q": "86\\times9", "a": 774, "s": ["$86\\times10-86=860-86$", "$=774$"]}, {"q": "9\\times253", "a": 2277, "s": ["$253\\times10-253=2.530-253$", "$=2.277$"]}, {"q": "45\\times99", "a": 4455, "s": ["$99=100-1$, jadi $45\\times99=45\\times100-45$.", "$=4.500-45$", "$=4.455$"]}, {"q": "78\\times99", "a": 7722, "s": ["$78\\times100-78=7.800-78$", "$=7.722$"]}, {"q": "99\\times124", "a": 12276, "s": ["$124\\times100-124=12.400-124$", "$=12.276$"]}, {"q": "36\\times999", "a": 35964, "s": ["$999=1.000-1$, jadi $36\\times999=36.000-36$.", "$=35.964$"]}, {"q": "999\\times258", "a": 257742, "s": ["$258\\times1.000-258=258.000-258$", "$=257.742$"]}, {"q": "2.026\\times99", "a": 200574, "s": ["$2.026\\times100-2.026=202.600-2.026$", "$=200.574$"]}, {"q": "99\\times99", "a": 9801, "s": ["$99\\times100-99=9.900-99$", "$=9.801$"]}, {"q": "47\\times98", "a": 4606, "s": ["$98=100-2$.", "$47\\times100-47\\times2=4.700-94$", "$=4.606$"]}, {"q": "63\\times19", "a": 1197, "s": ["$19=20-1$.", "$63\\times20=1.260$", "$1.260-63=1.197$"]}, {"q": "999\\times999", "a": 998001, "s": ["$999\\times1.000-999=999.000-999$", "$=998.001$"]}, {"q": "99+999+9.999", "a": 11097, "s": ["Bulatkan: $99=100-1$, $\\ 999=1.000-1$, $\\ 9.999=10.000-1$.", "$(100+1.000+10.000)-3$", "$=11.100-3=11.097$"]}, {"q": "9+99+999+9.999+99.999", "a": 111105, "s": ["Setiap bilangan adalah bilangan bulat dikurangi $1$, ada $5$ bilangan.", "$(10+100+1.000+10.000+100.000)-5$", "$=111.110-5=111.105$"]}, {"q": "123\\times999+123", "a": 123000, "s": ["Ingat $123=123\\times1$ (distributif).", "$123\\times(999+1)=123\\times1.000$", "$=123.000$"]}]}, {"id": "t3", "tag": "Topik 3", "title": "Kali 11", "sub": "Sisipkan jumlahnya", "body": "\n<p>Untuk bilangan dua digit: tulis digit kiri dan digit kanan, lalu <b>sisipkan jumlah kedua digit<\/b> di tengah.<\/p>\n<div class=\"dg\" aria-label=\"23 kali 11\"><i>2<\/i><i class=\"mid\">2+3<\/i><i>3<\/i><em>→<\/em><i>2<\/i><i class=\"mid\">5<\/i><i>3<\/i><\/div>\n<p class=\"c\">$23\\times11=253$<\/p>\n<div class=\"tip\"><b>Kalau jumlahnya 10 atau lebih<\/b>, tulis satuannya di tengah dan tambahkan $1$ ke digit kiri.<br>$58\\times11$: $\\ 5 \\mid 13 \\mid 8 \\ \\to\\ 6 \\mid 3 \\mid 8=638$<\/div>\n<div class=\"ex\"><b>Tiga digit atau lebih<\/b>: jumlahkan setiap dua digit yang bersebelahan.<br>$123\\times11$: $\\ 1 \\mid 1+2 \\mid 2+3 \\mid 3=1.353$<\/div>\n<p class=\"why\">Mengapa? Karena $\\overline{ab}\\times11=\\overline{ab}\\times10+\\overline{ab}$, sehingga setiap digit dijumlahkan dengan tetangganya.<\/p>\n", "probs": [{"q": "23\\times11", "a": 253, "s": ["Digit kiri $2$, digit kanan $3$.", "Sisipkan $2+3=5$ di tengah.", "$=253$"]}, {"q": "45\\times11", "a": 495, "s": ["Sisipkan $4+5=9$: $\\ 4 \\mid 9 \\mid 5$", "$=495$"]}, {"q": "72\\times11", "a": 792, "s": ["Sisipkan $7+2=9$: $\\ 7 \\mid 9 \\mid 2$", "$=792$"]}, {"q": "11\\times36", "a": 396, "s": ["Sisipkan $3+6=9$: $\\ 3 \\mid 9 \\mid 6$", "$=396$"]}, {"q": "58\\times11", "a": 638, "s": ["$5+8=13$ (dua digit!).", "Tulis $3$ di tengah, simpan $1$ ke kiri: $5+1=6$.", "$6 \\mid 3 \\mid 8=638$"]}, {"q": "87\\times11", "a": 957, "s": ["$8+7=15$.", "Tulis $5$ di tengah, digit kiri $8+1=9$.", "$9 \\mid 5 \\mid 7=957$"]}, {"q": "99\\times11", "a": 1089, "s": ["$9+9=18$.", "Tulis $8$ di tengah, digit kiri $9+1=10$.", "$10 \\mid 8 \\mid 9=1.089$"]}, {"q": "76\\times11", "a": 836, "s": ["$7+6=13$.", "Tulis $3$ di tengah, digit kiri $7+1=8$.", "$8 \\mid 3 \\mid 6=836$"]}, {"q": "11\\times64", "a": 704, "s": ["$6+4=10$.", "Tulis $0$ di tengah, digit kiri $6+1=7$.", "$7 \\mid 0 \\mid 4=704$"]}, {"q": "123\\times11", "a": 1353, "s": ["Tiga digit: $\\ a \\mid a+b \\mid b+c \\mid c$.", "$1 \\mid 1+2 \\mid 2+3 \\mid 3$", "$=1 \\mid 3 \\mid 5 \\mid 3=1.353$"]}, {"q": "342\\times11", "a": 3762, "s": ["$3 \\mid 3+4 \\mid 4+2 \\mid 2$", "$=3 \\mid 7 \\mid 6 \\mid 2=3.762$"]}, {"q": "11\\times251", "a": 2761, "s": ["$2 \\mid 2+5 \\mid 5+1 \\mid 1$", "$=2 \\mid 7 \\mid 6 \\mid 1=2.761$"]}, {"q": "576\\times11", "a": 6336, "s": ["$5 \\mid 5+7 \\mid 7+6 \\mid 6=5 \\mid 12 \\mid 13 \\mid 6$", "Kerjakan dari kanan: $6$; lalu $13$ → tulis $3$ simpan $1$.", "$12+1=13$ → tulis $3$ simpan $1$; terakhir $5+1=6$.", "$=6.336$"]}, {"q": "121\\times11", "a": 1331, "s": ["$1 \\mid 1+2 \\mid 2+1 \\mid 1$", "$=1 \\mid 3 \\mid 3 \\mid 1=1.331$"]}, {"q": "1.331\\times11", "a": 14641, "s": ["Empat digit: $1 \\mid 1+3 \\mid 3+3 \\mid 3+1 \\mid 1$", "$=1 \\mid 4 \\mid 6 \\mid 4 \\mid 1=14.641$"]}, {"q": "2.026\\times11", "a": 22286, "s": ["$2 \\mid 2+0 \\mid 0+2 \\mid 2+6 \\mid 6$", "$=2 \\mid 2 \\mid 2 \\mid 8 \\mid 6=22.286$"]}]}, {"id": "t4", "tag": "Topik 4", "title": "Selisih Kuadrat", "sub": "Bilangan di sekitar angka bulat", "body": "\n<div class=\"rule\"><b>Rumus selisih kuadrat<\/b><br>$a^2-b^2=(a+b)\\times(a-b)$<\/div>\n<p><b>Pakai 1 — selisih dua kuadrat.<\/b> Jumlahkan, kurangkan, lalu kalikan.<\/p>\n<div class=\"ex\">$57^2-43^2=(57+43)\\times(57-43)=100\\times14=1.400$<\/div>\n<p><b>Pakai 2 — dua bilangan mengapit angka bulat.<\/b> Cari angka tengahnya $m$ dan jaraknya $d$:<\/p>\n<div class=\"rule\">$(m-d)\\times(m+d)=m^2-d^2$<\/div>\n<div class=\"line\"><span>49<\/span><b>50<\/b><span>51<\/span><\/div>\n<div class=\"ex\">$49\\times51=(50-1)\\times(50+1)=50^2-1^2=2.500-1=2.499$<\/div>\n<div class=\"tip\"><b>Cara mencari angka tengah:<\/b> $m=(a+b)\\div2$. Contoh $65\\times75$: $\\ m=70$, $d=5$, hasil $4.900-25=4.875$.<\/div>\n", "probs": [{"q": "49\\times51", "a": 2499, "s": ["$49$ dan $51$ mengapit $50$, jaraknya $1$.", "$(50-1)(50+1)=50^2-1^2$", "$=2.500-1=2.499$"]}, {"q": "29\\times31", "a": 899, "s": ["Mengapit $30$, jarak $1$.", "$30^2-1^2=900-1$", "$=899$"]}, {"q": "38\\times42", "a": 1596, "s": ["Mengapit $40$, jarak $2$.", "$40^2-2^2=1.600-4$", "$=1.596$"]}, {"q": "97\\times103", "a": 9991, "s": ["Mengapit $100$, jarak $3$.", "$100^2-3^2=10.000-9$", "$=9.991$"]}, {"q": "47\\times53", "a": 2491, "s": ["Mengapit $50$, jarak $3$.", "$50^2-3^2=2.500-9$", "$=2.491$"]}, {"q": "18\\times22", "a": 396, "s": ["Mengapit $20$, jarak $2$.", "$20^2-2^2=400-4$", "$=396$"]}, {"q": "995\\times1.005", "a": 999975, "s": ["Mengapit $1.000$, jarak $5$.", "$1.000^2-5^2=1.000.000-25$", "$=999.975$"]}, {"q": "26^2-24^2", "a": 100, "s": ["$a^2-b^2=(a+b)(a-b)$", "$(26+24)\\times(26-24)=50\\times2$", "$=100$"]}, {"q": "57^2-43^2", "a": 1400, "s": ["$(57+43)\\times(57-43)=100\\times14$", "$=1.400$"]}, {"q": "101^2-99^2", "a": 400, "s": ["$(101+99)\\times(101-99)=200\\times2$", "$=400$"]}, {"q": "75^2-25^2", "a": 5000, "s": ["$(75+25)\\times(75-25)=100\\times50$", "$=5.000$"]}, {"q": "1.001^2-999^2", "a": 4000, "s": ["$(1.001+999)\\times(1.001-999)=2.000\\times2$", "$=4.000$"]}, {"q": "65\\times75", "a": 4875, "s": ["Angka tengah: $(65+75)\\div2=70$, jarak $5$.", "$70^2-5^2=4.900-25$", "$=4.875$"]}, {"q": "34\\times46", "a": 1564, "s": ["Angka tengah: $(34+46)\\div2=40$, jarak $6$.", "$40^2-6^2=1.600-36$", "$=1.564$"]}, {"q": "199\\times201", "a": 39999, "s": ["Mengapit $200$, jarak $1$.", "$200^2-1^2=40.000-1$", "$=39.999$"]}, {"q": "2.026^2-2.025^2", "a": 4051, "s": ["$(2.026+2.025)\\times(2.026-2.025)$", "$=4.051\\times1$", "$=4.051$"]}]}, {"id": "t5", "tag": "Topik 5", "title": "Kuadrat Berakhiran 5", "sub": "n5 × n5", "body": "\n<p>Untuk bilangan yang berakhiran 5, misalnya $35$: ambil angka di depan 5 (sebut $n$), hitung $n\\times(n+1)$, lalu <b>tulis 25 di belakangnya<\/b>.<\/p>\n<div class=\"dg\" aria-label=\"35 kuadrat\"><i>3<\/i><i class=\"mid\">×<\/i><i>4<\/i><em>=<\/em><i>12<\/i><i class=\"mid\">25<\/i><\/div>\n<p class=\"c\">$35^2=1.225$<\/p>\n<div class=\"ex\"><b>Contoh<\/b><br>$65^2$: $\\ 6\\times7=42$ → $4.225$<br>$105^2$: $\\ n=10$, $\\ 10\\times11=110$ → $11.025$<\/div>\n<p class=\"why\">Mengapa? $(10n+5)^2=100\\times n\\times(n+1)+25$. Jadi $n(n+1)$ selalu menjadi ratusan, dan $25$ selalu di belakang.<\/p>\n<div class=\"tip\"><b>Trik bonus:<\/b> berlaku juga jika <b>puluhannya sama<\/b> dan <b>satuannya berjumlah 10<\/b>.<br>$43\\times47$: $\\ 4\\times5=20$ dan $3\\times7=21$ → $2.021$<\/div>\n", "probs": [{"q": "15^2", "a": 225, "s": ["$n=1$, hitung $1\\times2=2$.", "Tulis $25$ di belakang: $225$."]}, {"q": "25^2", "a": 625, "s": ["$n=2$, hitung $2\\times3=6$.", "Tulis $25$ di belakang: $625$."]}, {"q": "35^2", "a": 1225, "s": ["$n=3$, hitung $3\\times4=12$.", "Tulis $25$ di belakang: $1.225$."]}, {"q": "45^2", "a": 2025, "s": ["$n=4$, hitung $4\\times5=20$.", "Tulis $25$ di belakang: $2.025$."]}, {"q": "65^2", "a": 4225, "s": ["$n=6$, hitung $6\\times7=42$.", "Tulis $25$ di belakang: $4.225$."]}, {"q": "75^2", "a": 5625, "s": ["$n=7$, hitung $7\\times8=56$.", "Tulis $25$ di belakang: $5.625$."]}, {"q": "85\\times85", "a": 7225, "s": ["$85\\times85=85^2$, $\\ n=8$.", "$8\\times9=72$", "Tulis $25$ di belakang: $7.225$."]}, {"q": "95^2", "a": 9025, "s": ["$n=9$, hitung $9\\times10=90$.", "Tulis $25$ di belakang: $9.025$."]}, {"q": "105^2", "a": 11025, "s": ["Angka di depan 5 adalah $10$, jadi $n=10$.", "$10\\times11=110$", "Tulis $25$ di belakang: $11.025$."]}, {"q": "115^2", "a": 13225, "s": ["$n=11$, hitung $11\\times12=132$.", "Tulis $25$ di belakang: $13.225$."]}, {"q": "125\\times125", "a": 15625, "s": ["$n=12$, hitung $12\\times13=156$.", "Tulis $25$ di belakang: $15.625$."]}, {"q": "205^2", "a": 42025, "s": ["$n=20$, hitung $20\\times21=420$.", "Tulis $25$ di belakang: $42.025$."]}, {"q": "995^2", "a": 990025, "s": ["$n=99$, hitung $99\\times100=9.900$.", "Tulis $25$ di belakang: $990.025$."]}, {"q": "35^2+45^2", "a": 3250, "s": ["$35^2$: $\\ 3\\times4=12$ → $1.225$", "$45^2$: $\\ 4\\times5=20$ → $2.025$", "$1.225+2.025=3.250$"]}, {"q": "35\\times35-34\\times36", "a": 1, "s": ["$35\\times35=35^2=1.225$", "$34\\times36$ mengapit $35$: $\\ 35^2-1^2=1.225-1=1.224$", "$1.225-1.224=1$"]}, {"q": "43\\times47", "a": 2021, "s": ["Puluhan sama ($4$), satuan $3+7=10$ → pakai trik bonus.", "$4\\times5=20$", "$3\\times7=21$", "Gabungkan: $2.021$"]}]}];
+const ex = {wu1:"25\\times4=100",wu2:"37\\times(64+36)",t1:"36\\times25=900",t2:"45\\times99=4.455",t3:"23\\times11=253",t4:"49\\times51=2.499",t5:"35^2=1.225"};
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+let done = {};
+try { done = JSON.parse(localStorage.getItem("ohc2") || "{}") } catch (e) {}
+const save = () => { try { localStorage.setItem("ohc2", JSON.stringify(done)) } catch (e) {} };
+
+document.getElementById("tiles").innerHTML = D.map(s =>
+  `<a href="#${s.id}"><small>${s.tag}</small><strong>${s.title}</strong><span class="f">$${ex[s.id]}$</span></a>`).join("");
+document.getElementById("nav").innerHTML = D.map(s => `<a href="#${s.id}" data-id="${s.id}">${s.tag}</a>`).join("");
+
+let k = 0;
+document.getElementById("main").innerHTML = D.map(s => `
+<section id="${s.id}"><div class="wrap">
+ <div class="sh"><span class="tag">${s.tag}</span><h2>${s.title}</h2><p>${s.sub}</p></div>
+ <div class="learn">${s.body}</div>
+ <div class="lh"><h3>Ayo coba!</h3><span id="p-${s.id}"></span></div>
+ <div class="grid">${s.probs.map(p => { k++; return `
+  <div class="pc" id="q${k}" data-a="${p.a}" data-s="${s.id}">
+   <div class="qn"><small>${k}</small><div class="m">$${p.q}=\\,?$</div></div>
+   <form class="ans"><input inputmode="numeric" autocomplete="off" aria-label="Jawaban soal ${k}" placeholder="Jawabanmu"><button>Cek</button></form>
+   <div class="fb" aria-live="polite"></div>
+   <details><summary>Lihat pembahasan</summary><ol>${p.s.map(t => `<li>${t}</li>`).join("")}</ol><div class="ansk">Jawaban: $${fmt(p.a)}$</div></details>
+  </div>`}).join("")}</div>
+</div></section>`).join("");
+
+const msgOk = ["Hebat, benar!", "Tepat sekali!", "Mantap, benar!", "Keren, betul!"];
+const upd = () => {
+  document.getElementById("sc").textContent = Object.keys(done).length;
+  D.forEach(s => {
+    const n = s.probs.length;
+    const c = [...document.querySelectorAll(`.pc[data-s="${s.id}"]`)].filter(e => done[e.id]).length;
+    document.getElementById("p-" + s.id).textContent = `${c} dari ${n} benar`;
+  });
+};
+const mark = (card, v) => {
+  card.classList.add("ok");
+  card.querySelector("input").value = v;
+  const fb = card.querySelector(".fb"); fb.className = "fb y"; fb.textContent = "✓ Benar!";
+};
+document.querySelectorAll(".pc").forEach(card => {
+  if (done[card.id]) mark(card, fmt(card.dataset.a));
+  card.querySelector("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const inp = card.querySelector("input");
+    const raw = inp.value.replace(/[^\d]/g, "");
+    const fb = card.querySelector(".fb");
+    if (!raw) { fb.className = "fb n"; fb.textContent = "Tulis jawabanmu dulu, ya."; return; }
+    if (raw === card.dataset.a) {
+      done[card.id] = 1; save();
+      card.classList.add("ok"); fb.className = "fb y";
+      fb.textContent = "✓ " + msgOk[Math.floor(Math.random() * msgOk.length)];
+    } else {
+      card.classList.remove("ok"); fb.className = "fb n";
+      fb.textContent = "✗ Belum tepat. Coba lagi atau buka pembahasan.";
+    }
+    upd();
+  });
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  done = {}; save();
+  document.querySelectorAll(".pc").forEach(c => { c.classList.remove("ok"); c.querySelector("input").value = ""; c.querySelector(".fb").textContent = ""; c.querySelector("details").open = false; });
+  upd(); window.scrollTo(0, 0);
+});
+
+const modal = document.getElementById("rules");
+document.getElementById("openRules").addEventListener("click", () => { modal.classList.add("show"); document.getElementById("closeRules").focus(); });
+document.getElementById("closeRules").addEventListener("click", () => modal.classList.remove("show"));
+modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("show"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("show"); });
+
+const links = [...document.querySelectorAll("#nav a")];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.dataset.id === en.target.id));
+}), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("section").forEach(s => io.observe(s));
+
+upd();
+const go = () => renderMathInElement(document.body, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false, ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "input"] });
+if (window.renderMathInElement) go(); else window.addEventListener("load", go);
+}
+</script>
+</body>
+</html>
