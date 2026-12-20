@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operasi Hitung Cerdas (3)</title>
+<meta name="claude:search" content="Materi pelajaran matematika interaktif tentang operasi hitung cerdas: perkalian cepat, selisih kuadrat, kuadrat berakhiran 5, jumlah Gauss, deret selang-seling, dan pecahan teleskopik. Siswa membaca konsep singkat, melihat contoh, lalu mengerjakan latihan dengan kotak jawaban yang bisa dicek dan pembahasan yang bisa dibuka. Tampilan cerah berwarna kuning dengan kartu soal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#15152b);--ink:light-dark(#1b1b3a,#f2f0e6);--sun:#ffd23f;--sunink:#1b1b3a;--coral:light-dark(#e0464c,#ff7a7e);--sky:light-dark(#1f78c8,#7cc3ff);--card:light-dark(#ffffff,#1f1f3a);--line:light-dark(#ece6d2,#34345a);--soft:light-dark(#fff4cc,#2a2a48);--ok:light-dark(#1d8a4f,#5fd394);--bad:light-dark(#c8323a,#ff8a8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.scroll{overflow-x:auto;display:flex;gap:8px}.scroll a{flex:none}
+.katex{font-size:1.08em}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sun);color:var(--sunink);padding:clamp(28px,6vw,64px) 0 0;position:relative;overflow:hidden}
+header .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+header h1{font-size:clamp(36px,7vw,64px);font-weight:800}
+.pill{border:2px solid var(--sunink);background:transparent;color:var(--sunink);border-radius:999px;padding:8px 18px;min-height:44px;font-weight:800;cursor:pointer}
+.pill:hover{background:var(--sunink);color:var(--sun)}
+.deco{font-family:"Baloo 2";font-weight:800;font-size:clamp(20px,3.4vw,34px);opacity:.9;margin:22px 0 26px;white-space:nowrap;overflow:hidden;color:#7a5b00}
+.deco span{color:var(--sunink)}
+.score{display:inline-flex;gap:8px;align-items:center;background:var(--sunink);color:var(--sun);border-radius:999px;padding:6px 16px;font-weight:800}
+nav{position:sticky;top:0;z-index:5;background:var(--sunink);padding:10px 0}
+nav a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+nav a:hover{background:#ffffff22}
+@media(max-width:900px){nav{position:static}}
+</style>
+<header>
+<div class="wrap">
+<div class="top"><h1>Operasi Hitung Cerdas (3)</h1><button class="pill" id="rulesBtn" type="button">Aturan kelas</button></div>
+<div class="deco">100<span>−</span>99<span>+</span>98<span>−</span>97 · 35²=1.225 · 1+2+…+100=5.050 · ½·⅔·¾=¼</div>
+<p style="margin:0 0 22px"><span class="score">Soal benar: <b id="score">0</b> / 100</span></p>
+</div>
+</header>
+<nav><div class="wrap scroll"><a href="#pemanasan">Pemanasan</a><a href="#t1">Selisih kuadrat</a><a href="#t2">Kuadrat berakhiran 5</a><a href="#t3">Jumlah berurutan (Gauss)</a><a href="#t4">Selang-seling</a><a href="#t5">Pecahan teleskopik</a></div></nav>
+
+<style>
+.sec{padding:clamp(36px,6vw,64px) 0;border-bottom:1px solid var(--line)}
+.sec:nth-child(odd of .sec){background:var(--soft)}
+.sec h2{font-size:clamp(32px,5vw,46px);margin-bottom:18px;color:var(--ink)}
+.sec h2::before{content:"";display:inline-block;width:.5em;height:.5em;background:var(--coral);border-radius:50%;margin-right:.35em;vertical-align:.12em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin-bottom:24px}
+.card h3{font-size:clamp(22px,3vw,28px);margin-bottom:8px}
+.concept{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin-bottom:28px;max-width:900px}
+.concept p{margin:0 0 12px}
+.rule{background:var(--sun);color:var(--sunink);border-radius:14px;padding:14px 18px;margin:10px 0 16px;text-align:center;font-size:1.15em;overflow-x:auto}
+.ex{border-left:4px solid var(--sky);padding:8px 14px;margin:10px 0;overflow-x:auto}
+.ex ul{margin:6px 0 0;padding-left:20px}
+.tag{display:inline-block;background:var(--sky);color:#fff;font-weight:800;font-size:13px;border-radius:6px;padding:2px 8px;margin-right:6px;vertical-align:.1em}
+.arr{color:var(--coral);font-weight:800;margin:0 6px}
+.sec h4{font-size:24px;margin:8px 0 14px;color:var(--coral)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:14px}
+.pb{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.pb.ok{border-color:var(--ok)}.pb.no{border-color:var(--bad)}
+.pq{display:flex;gap:10px;align-items:flex-start}
+.no{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sunink);color:var(--sun);display:grid;place-items:center;font-weight:800;font-size:14px}
+:root[data-theme=dark] .no{background:var(--sun);color:#1b1b3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .no{background:var(--sun);color:#1b1b3a}}
+.qt{overflow-x:auto;padding-top:3px;flex:1}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row input{flex:1 1 120px;font-size:16px;padding:10px 12px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ck{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--coral);color:#fff;font-weight:800;cursor:pointer}
+.fb{font-weight:800;font-size:15px}
+.ok .fb{color:var(--ok)}.no .fb{color:var(--bad)}
+details{border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:800;color:var(--sky);min-height:32px}
+details ol{margin:8px 0 0;padding-left:22px;overflow-x:auto}
+details li{margin:6px 0}
+.hint{font-size:14px;opacity:.75;margin:0 0 6px}
+</style>
+<main>
+<section id="pemanasan" class="sec"><div class="wrap">
+<h2>Pemanasan</h2>
+<article class="card">
+<h3>Kali 5, 25, 125 → ubah jadi kali 10, 100, 1.000</h3>
+<p>Karena \(5=\dfrac{10}{2},\ 25=\dfrac{100}{4},\ 125=\dfrac{1{.}000}{8}\), kalikan dulu dengan 10, 100, atau 1.000, lalu bagi 2, 4, atau 8.</p>
+<div class="ex"><span class="tag">Contoh</span> \(48\times 25\)<ul><li>\(48\times 25 = 48\times 100 : 4\)</li><li>\(= 4{.}800 : 4 = 1{.}200\)</li></ul></div>
+<div class="grid"><div class="pb" data-a="320">
+<div class="pq"><span class="no">1</span><div class="qt">\(64\times 5\)</div></div>
+<div class="row"><input id="in-w1-1" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 1"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(64\times 5 = 64\times 10 : 2\)</li><li>\(= 640 : 2 = 320\)</li></ol></details>
+</div><div class="pb" data-a="900">
+<div class="pq"><span class="no">2</span><div class="qt">\(36\times 25\)</div></div>
+<div class="row"><input id="in-w1-2" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 2"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(36\times 25 = 36\times 100 : 4\)</li><li>\(= 3{.}600 : 4 = 900\)</li></ol></details>
+</div><div class="pb" data-a="9000">
+<div class="pq"><span class="no">3</span><div class="qt">\(72\times 125\)</div></div>
+<div class="row"><input id="in-w1-3" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 3"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(72\times 125 = 72\times 1{.}000 : 8\)</li><li>\(= 72{.}000 : 8 = 9{.}000\)</li></ol></details>
+</div></div>
+</article><article class="card">
+<h3>Kali 9, 99, 999 → bulatkan lalu kurangi</h3>
+<p>Ubah \(9=10-1,\ 99=100-1,\ 999=1{.}000-1\). Kalikan dengan angka bulatnya, lalu kurangi bilangan itu sekali.</p>
+<div class="ex"><span class="tag">Contoh</span> \(47\times 99\)<ul><li>\(47\times 99 = 47\times 100 - 47\)</li><li>\(= 4{.}700 - 47 = 4{.}653\)</li></ul></div>
+<div class="grid"><div class="pb" data-a="522">
+<div class="pq"><span class="no">1</span><div class="qt">\(58\times 9\)</div></div>
+<div class="row"><input id="in-w2-1" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 1"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(58\times 9 = 58\times 10 - 58\)</li><li>\(= 580 - 58 = 522\)</li></ol></details>
+</div><div class="pb" data-a="3564">
+<div class="pq"><span class="no">2</span><div class="qt">\(36\times 99\)</div></div>
+<div class="row"><input id="in-w2-2" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 2"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(36\times 99 = 36\times 100 - 36\)</li><li>\(= 3{.}600 - 36 = 3{.}564\)</li></ol></details>
+</div><div class="pb" data-a="124875">
+<div class="pq"><span class="no">3</span><div class="qt">\(125\times 999\)</div></div>
+<div class="row"><input id="in-w2-3" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 3"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(125\times 999 = 125\times 1{.}000 - 125\)</li><li>\(= 125{.}000 - 125 = 124{.}875\)</li></ol></details>
+</div></div>
+</article><article class="card">
+<h3>Kali 11 → sisipkan jumlahnya</h3>
+<p>Untuk bilangan dua angka \(\overline{ab}\times 11\): tulis \(a\), sisipkan \(a+b\) di tengah, lalu tulis \(b\). Jika jumlahnya ≥ 10, simpan 1 ke depan.</p>
+<div class="ex"><span class="tag">Contoh</span> \(63\times 11\) dan \(78\times 11\)<ul><li>\(63\times 11:\ 6\ |\ 6+3\ |\ 3 = 693\)</li><li>\(78\times 11:\ 7\ |\ 7+8=15\ |\ 8\) → 5 ditulis, 1 disimpan ke depan: \(7+1=8\), hasilnya \(858\)</li></ul></div>
+<div class="grid"><div class="pb" data-a="594">
+<div class="pq"><span class="no">1</span><div class="qt">\(54\times 11\)</div></div>
+<div class="row"><input id="in-w3-1" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 1"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(5\ |\ 5+4\ |\ 4 = 5\ |\ 9\ |\ 4\)</li><li>Hasil: \(594\)</li></ol></details>
+</div><div class="pb" data-a="957">
+<div class="pq"><span class="no">2</span><div class="qt">\(87\times 11\)</div></div>
+<div class="row"><input id="in-w3-2" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 2"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(8\ |\ 8+7\ |\ 7 = 8\ |\ 15\ |\ 7\)</li><li>Angka 1 dari 15 ditambahkan ke depan: \(8+1=9\).</li><li>Hasil: \(957\)</li></ol></details>
+</div><div class="pb" data-a="2673">
+<div class="pq"><span class="no">3</span><div class="qt">\(243\times 11\)</div></div>
+<div class="row"><input id="in-w3-3" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 3"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Untuk tiga angka, jumlahkan angka-angka yang bersebelahan:</li><li>\(2\ |\ 2+4\ |\ 4+3\ |\ 3 = 2\ |\ 6\ |\ 7\ |\ 3\)</li><li>Hasil: \(2{.}673\)</li></ol></details>
+</div></div>
+</article>
+</div></section>
+<section id="t1" class="sec"><div class="wrap">
+<h2>Selisih kuadrat</h2>
+<div class="concept"><p>Jika dua bilangan dikuadratkan lalu dikurangkan, kita tidak perlu menghitung kuadratnya. Cukup <b>jumlahkan</b> dan <b>kurangkan</b> kedua bilangan, lalu kalikan.</p><div class='rule'>\(a^2-b^2=(a+b)(a-b)\)</div><p>Dibalik, dua bilangan yang <b>berjarak sama dari angka bulat</b> bisa dikalikan dengan cepat:</p><div class='rule'>\((n+k)(n-k)=n^2-k^2\)</div><div class='ex'><span class='tag'>Contoh</span> \(87^2-13^2\) <span class='arr'>→</span> \((87+13)(87-13)=100\times 74=7{.}400\)</div><div class='ex'><span class='tag'>Contoh</span> \(52\times 48\) <span class='arr'>→</span> \((50+2)(50-2)=2{.}500-4=2{.}496\)</div></div>
+<h4>Ayo coba! Soal 1–20</h4>
+<div class="grid"><div class="pb" data-a="7400">
+<div class="pq"><span class="no">1</span><div class="qt">\(87^2 - 13^2\)</div></div>
+<div class="row"><input id="in-t1-1" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 1"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pakai rumus selisih kuadrat: \(a^2-b^2=(a+b)(a-b)\).</li><li>\(87+13 = 100\) dan \(87-13 = 74\).</li><li>\(87^2-13^2 = 100\times 74 = 7{.}400\)</li><li>Tidak perlu menghitung \(87^2\) satu per satu!</li></ol></details>
+</div><div class="pb" data-a="2496">
+<div class="pq"><span class="no">2</span><div class="qt">\(52\times 48\)</div></div>
+<div class="row"><input id="in-t1-2" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 2"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Kedua bilangan berjarak sama dari \(50\): \(52 = 50+2\) dan \(48 = 50-2\).</li><li>Maka \((50+2)(50-2) = 50^2 - 2^2\).</li><li>\(= 2{.}500 - 4 = 2{.}496\)</li></ol></details>
+</div><div class="pb" data-a="1200">
+<div class="pq"><span class="no">3</span><div class="qt">\(56^2 - 44^2\)</div></div>
+<div class="row"><input id="in-t1-3" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 3"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pakai rumus selisih kuadrat: \(a^2-b^2=(a+b)(a-b)\).</li><li>\(56+44 = 100\) dan \(56-44 = 12\).</li><li>\(56^2-44^2 = 100\times 12 = 1{.}200\)</li><li>Tidak perlu menghitung \(56^2\) satu per satu!</li></ol></details>
+</div><div class="pb" data-a="3599">
+<div class="pq"><span class="no">4</span><div class="qt">\(61\times 59\)</div></div>
+<div class="row"><input id="in-t1-4" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 4"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Kedua bilangan berjarak sama dari \(60\): \(61 = 60+1\) dan \(59 = 60-1\).</li><li>Maka \((60+1)(60-1) = 60^2 - 1^2\).</li><li>\(= 3{.}600 - 1 = 3{.}599\)</li></ol></details>
+</div><div class="pb" data-a="4600">
+<div class="pq"><span class="no">5</span><div class="qt">\(73^2 - 27^2\)</div></div>
+<div class="row"><input id="in-t1-5" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 5"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pakai rumus selisih kuadrat: \(a^2-b^2=(a+b)(a-b)\).</li><li>\(73+27 = 100\) dan \(73-27 = 46\).</li><li>\(73^2-27^2 = 100\times 46 = 4{.}600\)</li><li>Tidak perlu menghitung \(73^2\) satu per satu!</li></ol></details>
+</div><div class="pb" data-a="9991">
+<div class="pq"><span class="no">6</span><div class="qt">\(103\times 97\)</div></div>
+<div class="row"><input id="in-t1-6" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 6"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Kedua bilangan berjarak sama dari \(100\): \(103 = 100+3\) dan \(97 = 100-3\).</li><li>Maka \((100+3)(100-3) = 100^2 - 3^2\).</li><li>\(= 10{.}000 - 9 = 9{.}991\)</li></ol></details>
+</div><div class="pb" data-a="3600">
+<div class="pq"><span class="no">7</span><div class="qt">\(68^2 - 32^2\)</div></div>
+<div class="row"><input id="in-t1-7" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 7"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pakai rumus selisih kuadrat: \(a^2-b^2=(a+b)(a-b)\).</li><li>\(68+32 = 100\) dan \(68-32 = 36\).</li><li>\(68^2-32^2 = 100\times 36 = 3{.}600\)</li><li>Tidak perlu menghitung \(68^2\) satu per satu!</li></ol></details>
+</div><div class="pb" data-a="884">
+<div class="pq"><span class="no">8</span><div class="qt">\(34\times 26\)</div></div>
+<div class="row"><input id="in-t1-8" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 8"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Kedua bilangan berjarak sama dari \(30\): \(34 = 30+4\) dan \(26 = 30-4\).</li><li>Maka \((30+4)(30-4) = 30^2 - 4^2\).</li><li>\(= 900 - 16 = 884\)</li></ol></details>
+</div><div class="pb" data-a="9801">
+<div class="pq"><span class="no">9</span><div class="qt">\(99^2\)</div></div>
+<div class="row"><input id="in-t1-9" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 9"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Trik: \(a^2 = (a-k)(a+k) + k^2\). Pilih \(k=1\) agar salah satu faktor jadi bulat.</li><li>\(99^2 = (99-1)(99+1) + 1^2 = 98\times 100 + 1\)</li><li>\(= 9{.}800 + 1 = 9{.}801\)</li></ol></details>
+</div><div class="pb" data-a="10000">
+<div class="pq"><span class="no">10</span><div class="qt">\(125^2 - 75^2\)</div></div>
+<div class="row"><input id="in-t1-10" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 10"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pakai rumus selisih kuadrat: \(a^2-b^2=(a+b)(a-b)\).</li><li>\(125+75 = 200\) dan \(125-75 = 50\).</li><li>\(125^2-75^2 = 200\times 50 = 10{.}000\)</li><li>Tidak perlu menghitung \(125^2\) satu per satu!</li></ol></details>
+</div><div class="pb" data-a="39975">
+<div class="pq"><span class="no">11</span><div class="qt">\(205\times 195\)</div></div>
+<div class="row"><input id="in-t1-11" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 11"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Kedua bilangan berjarak sama dari \(200\): \(205 = 200+5\) dan \(195 = 200-5\).</li><li>Maka \((200+5)(200-5) = 200^2 - 5^2\).</li><li>\(= 40{.}000 - 25 = 39{.}975\)</li></ol></details>
+</div><div class="pb" data-a="6375">
+<div class="pq"><span class="no">12</span><div class="qt">\(85\times 75\)</div></div>
+<div class="row"><input id="in-t1-12" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 12"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Kedua bilangan berjarak sama dari \(80\): \(85 = 80+5\) dan \(75 = 80-5\).</li><li>Maka \((80+5)(80-5) = 80^2 - 5^2\).</li><li>\(= 6{.}400 - 25 = 6{.}375\)</li></ol></details>
+</div><div class="pb" data-a="10609">
+<div class="pq"><span class="no">13</span><div class="qt">\(103^2\)</div></div>
+<div class="row"><input id="in-t1-13" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 13"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Trik: \(a^2 = (a-k)(a+k) + k^2\). Pilih \(k=3\) agar salah satu faktor jadi bulat.</li><li>\(103^2 = (103-3)(103+3) + 3^2 = 100\times 106 + 9\)</li><li>\(= 10{.}600 + 9 = 10{.}609\)</li></ol></details>
+</div><div class="pb" data-a="999996">
+<div class="pq"><span class="no">14</span><div class="qt">\(1{.}002\times 998\)</div></div>
+<div class="row"><input id="in-t1-14" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 14"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Kedua bilangan berjarak sama dari \(1{.}000\): \(1{.}002 = 1{.}000+2\) dan \(998 = 1{.}000-2\).</li><li>Maka \((1{.}000+2)(1{.}000-2) = 1{.}000^2 - 2^2\).</li><li>\(= 1{.}000{.}000 - 4 = 999{.}996\)</li></ol></details>
+</div><div class="pb" data-a="4051">
+<div class="pq"><span class="no">15</span><div class="qt">\(2{.}026^2 - 2{.}025^2\)</div></div>
+<div class="row"><input id="in-t1-15" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 15"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Selisih kuadrat: \((2{.}026+2{.}025)(2{.}026-2{.}025)\).</li><li>\(= 4{.}051\times 1 = 4{.}051\)</li><li>Catatan: selisih kuadrat dua bilangan berurutan = jumlah kedua bilangan itu.</li></ol></details>
+</div><div class="pb" data-a="99">
+<div class="pq"><span class="no">16</span><div class="qt">\(50^2 - 49^2\)</div></div>
+<div class="row"><input id="in-t1-16" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 16"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Dua bilangan berurutan, jadi hasilnya = jumlah keduanya.</li><li>\((50+49)(50-49) = 99\times 1 = 99\)</li></ol></details>
+</div><div class="pb" data-a="24">
+<div class="pq"><span class="no">17</span><div class="qt">\(\dfrac{47^2 - 23^2}{70}\)</div></div>
+<div class="row"><input id="in-t1-17" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 17"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pembilang: \(47^2-23^2 = (47+23)(47-23) = 70\times 24\).</li><li>\(\dfrac{70\times 24}{70} = 24\) (angka 70 saling coret).</li></ol></details>
+</div><div class="pb" data-a="1400">
+<div class="pq"><span class="no">18</span><div class="qt">Luas persegi bersisi 57 cm dikurangi luas persegi bersisi 43 cm adalah … cm².</div></div>
+<div class="row"><input id="in-t1-18" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 18"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pakai rumus selisih kuadrat: \(a^2-b^2=(a+b)(a-b)\).</li><li>\(57+43 = 100\) dan \(57-43 = 14\).</li><li>\(57^2-43^2 = 100\times 14 = 1{.}400\)</li><li>Tidak perlu menghitung \(57^2\) satu per satu!</li></ol></details>
+</div><div class="pb" data-a="998001">
+<div class="pq"><span class="no">19</span><div class="qt">\(999^2\)</div></div>
+<div class="row"><input id="in-t1-19" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 19"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Trik: \(a^2 = (a-k)(a+k) + k^2\). Pilih \(k=1\) agar salah satu faktor jadi bulat.</li><li>\(999^2 = (999-1)(999+1) + 1^2 = 998\times 1{.}000 + 1\)</li><li>\(= 998{.}000 + 1 = 998{.}001\)</li></ol></details>
+</div><div class="pb" data-a="998000">
+<div class="pq"><span class="no">20</span><div class="qt">\(999^2 - 1^2\)</div></div>
+<div class="row"><input id="in-t1-20" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 20"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pakai rumus selisih kuadrat: \(a^2-b^2=(a+b)(a-b)\).</li><li>\(999+1 = 1{.}000\) dan \(999-1 = 998\).</li><li>\(999^2-1^2 = 1{.}000\times 998 = 998{.}000\)</li><li>Tidak perlu menghitung \(999^2\) satu per satu!</li></ol></details>
+</div></div>
+</div></section><section id="t2" class="sec"><div class="wrap">
+<h2>Kuadrat berakhiran 5</h2>
+<div class="concept"><p>Untuk bilangan \(\overline{n5}\) (berakhiran 5): kalikan \(n\) dengan bilangan sesudahnya, lalu tulis <b>25</b> di belakang.</p><div class='rule'>\(\overline{n5}\times\overline{n5} = n\times(n+1)\ |\ 25\)</div><p>Bonus “trik saudara”: puluhan sama dan satuan berjumlah 10, misalnya \(43\times 47\): depan \(4\times5=20\), belakang \(3\times7=21\) → \(2{.}021\).</p><div class='ex'><span class='tag'>Contoh</span> \(35^2\) <span class='arr'>→</span> \(3\times 4=12\ \to\ 1{.}225\)</div><div class='ex'><span class='tag'>Contoh</span> \(105^2\) <span class='arr'>→</span> \(10\times 11=110\ \to\ 11{.}025\)</div></div>
+<h4>Ayo coba! Soal 21–40</h4>
+<div class="grid"><div class="pb" data-a="225">
+<div class="pq"><span class="no">21</span><div class="qt">\(15^2\)</div></div>
+<div class="row"><input id="in-t2-1" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 21"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(1\).</li><li>Kalikan dengan angka sesudahnya: \(1\times 2 = 2\).</li><li>Tulis 25 di belakangnya: \(15^2 = 225\)</li></ol></details>
+</div><div class="pb" data-a="1225">
+<div class="pq"><span class="no">22</span><div class="qt">\(35^2\)</div></div>
+<div class="row"><input id="in-t2-2" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 22"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(3\).</li><li>Kalikan dengan angka sesudahnya: \(3\times 4 = 12\).</li><li>Tulis 25 di belakangnya: \(35^2 = 1{.}225\)</li></ol></details>
+</div><div class="pb" data-a="2025">
+<div class="pq"><span class="no">23</span><div class="qt">\(45^2\)</div></div>
+<div class="row"><input id="in-t2-3" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 23"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(4\).</li><li>Kalikan dengan angka sesudahnya: \(4\times 5 = 20\).</li><li>Tulis 25 di belakangnya: \(45^2 = 2{.}025\)</li></ol></details>
+</div><div class="pb" data-a="4225">
+<div class="pq"><span class="no">24</span><div class="qt">\(65^2\)</div></div>
+<div class="row"><input id="in-t2-4" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 24"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(6\).</li><li>Kalikan dengan angka sesudahnya: \(6\times 7 = 42\).</li><li>Tulis 25 di belakangnya: \(65^2 = 4{.}225\)</li></ol></details>
+</div><div class="pb" data-a="5625">
+<div class="pq"><span class="no">25</span><div class="qt">\(75^2\)</div></div>
+<div class="row"><input id="in-t2-5" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 25"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(7\).</li><li>Kalikan dengan angka sesudahnya: \(7\times 8 = 56\).</li><li>Tulis 25 di belakangnya: \(75^2 = 5{.}625\)</li></ol></details>
+</div><div class="pb" data-a="7225">
+<div class="pq"><span class="no">26</span><div class="qt">\(85^2\)</div></div>
+<div class="row"><input id="in-t2-6" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 26"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(8\).</li><li>Kalikan dengan angka sesudahnya: \(8\times 9 = 72\).</li><li>Tulis 25 di belakangnya: \(85^2 = 7{.}225\)</li></ol></details>
+</div><div class="pb" data-a="9025">
+<div class="pq"><span class="no">27</span><div class="qt">\(95^2\)</div></div>
+<div class="row"><input id="in-t2-7" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 27"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(9\).</li><li>Kalikan dengan angka sesudahnya: \(9\times 10 = 90\).</li><li>Tulis 25 di belakangnya: \(95^2 = 9{.}025\)</li></ol></details>
+</div><div class="pb" data-a="11025">
+<div class="pq"><span class="no">28</span><div class="qt">\(105^2\)</div></div>
+<div class="row"><input id="in-t2-8" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 28"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(10\).</li><li>Kalikan dengan angka sesudahnya: \(10\times 11 = 110\).</li><li>Tulis 25 di belakangnya: \(105^2 = 11{.}025\)</li></ol></details>
+</div><div class="pb" data-a="13225">
+<div class="pq"><span class="no">29</span><div class="qt">\(115^2\)</div></div>
+<div class="row"><input id="in-t2-9" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 29"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(11\).</li><li>Kalikan dengan angka sesudahnya: \(11\times 12 = 132\).</li><li>Tulis 25 di belakangnya: \(115^2 = 13{.}225\)</li></ol></details>
+</div><div class="pb" data-a="15625">
+<div class="pq"><span class="no">30</span><div class="qt">\(125^2\)</div></div>
+<div class="row"><input id="in-t2-10" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 30"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(12\).</li><li>Kalikan dengan angka sesudahnya: \(12\times 13 = 156\).</li><li>Tulis 25 di belakangnya: \(125^2 = 15{.}625\)</li></ol></details>
+</div><div class="pb" data-a="2021">
+<div class="pq"><span class="no">31</span><div class="qt">\(43\times 47\)</div></div>
+<div class="row"><input id="in-t2-11" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 31"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Puluhannya sama (\(4\)) dan satuannya berjumlah 10 \((3+7=10)\).</li><li>Bagian depan: \(4\times 5 = 20\).</li><li>Bagian belakang (selalu 2 angka): \(3\times 7 = 21\).</li><li>Gabungkan: \(43\times 47 = 2{.}021\)</li></ol></details>
+</div><div class="pb" data-a="24025">
+<div class="pq"><span class="no">32</span><div class="qt">\(155^2\)</div></div>
+<div class="row"><input id="in-t2-12" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 32"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(15\).</li><li>Kalikan dengan angka sesudahnya: \(15\times 16 = 240\).</li><li>Tulis 25 di belakangnya: \(155^2 = 24{.}025\)</li></ol></details>
+</div><div class="pb" data-a="4216">
+<div class="pq"><span class="no">33</span><div class="qt">\(62\times 68\)</div></div>
+<div class="row"><input id="in-t2-13" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 33"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Puluhannya sama (\(6\)) dan satuannya berjumlah 10 \((2+8=10)\).</li><li>Bagian depan: \(6\times 7 = 42\).</li><li>Bagian belakang (selalu 2 angka): \(2\times 8 = 16\).</li><li>Gabungkan: \(62\times 68 = 4{.}216\)</li></ol></details>
+</div><div class="pb" data-a="42025">
+<div class="pq"><span class="no">34</span><div class="qt">\(205^2\)</div></div>
+<div class="row"><input id="in-t2-14" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 34"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(20\).</li><li>Kalikan dengan angka sesudahnya: \(20\times 21 = 420\).</li><li>Tulis 25 di belakangnya: \(205^2 = 42{.}025\)</li></ol></details>
+</div><div class="pb" data-a="9009">
+<div class="pq"><span class="no">35</span><div class="qt">\(91\times 99\)</div></div>
+<div class="row"><input id="in-t2-15" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 35"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Puluhannya sama (\(9\)) dan satuannya berjumlah 10 \((1+9=10)\).</li><li>Bagian depan: \(9\times 10 = 90\).</li><li>Bagian belakang (selalu 2 angka): \(1\times 9 = 09\).</li><li>Gabungkan: \(91\times 99 = 9{.}009\)</li></ol></details>
+</div><div class="pb" data-a="4225">
+<div class="pq"><span class="no">36</span><div class="qt">Luas lantai persegi dengan sisi 65 m adalah … m².</div></div>
+<div class="row"><input id="in-t2-16" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 36"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(6\).</li><li>Kalikan dengan angka sesudahnya: \(6\times 7 = 42\).</li><li>Tulis 25 di belakangnya: \(65^2 = 4{.}225\)</li></ol></details>
+</div><div class="pb" data-a="800">
+<div class="pq"><span class="no">37</span><div class="qt">\(45^2 - 35^2\)</div></div>
+<div class="row"><input id="in-t2-17" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 37"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(45^2 = 4\times 5\ |\ 25 = 2{.}025\) dan \(35^2 = 3\times 4\ |\ 25 = 1{.}225\).</li><li>\(2{.}025 - 1{.}225 = 800\)</li><li>Cek dengan selisih kuadrat: \((45+35)(45-35) = 80\times 10 = 800\) ✓</li></ol></details>
+</div><div class="pb" data-a="6250">
+<div class="pq"><span class="no">38</span><div class="qt">\(25^2 + 75^2\)</div></div>
+<div class="row"><input id="in-t2-18" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 38"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(25^2 = 2\times 3\ |\ 25 = 625\)</li><li>\(75^2 = 7\times 8\ |\ 25 = 5{.}625\)</li><li>\(625 + 5{.}625 = 6{.}250\)</li></ol></details>
+</div><div class="pb" data-a="990025">
+<div class="pq"><span class="no">39</span><div class="qt">\(995^2\)</div></div>
+<div class="row"><input id="in-t2-19" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 39"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bilangan berakhiran 5: ambil angka di depan 5, yaitu \(99\).</li><li>Kalikan dengan angka sesudahnya: \(99\times 100 = 9{.}900\).</li><li>Tulis 25 di belakangnya: \(995^2 = 990{.}025\)</li></ol></details>
+</div><div class="pb" data-a="5">
+<div class="pq"><span class="no">40</span><div class="qt">Jika \(\overline{n5}^{\,2} = 3{.}025\), berapakah \(n\)?</div></div>
+<div class="row"><input id="in-t2-20" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 40"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Buang 25 di belakang: tersisa \(30\).</li><li>Cari dua bilangan berurutan yang hasil kalinya 30: \(5\times 6 = 30\).</li><li>Jadi \(n=5\), karena \(55^2 = 3{.}025\).</li></ol></details>
+</div></div>
+</div></section><section id="t3" class="sec"><div class="wrap">
+<h2>Jumlah berurutan (Gauss)</h2>
+<div class="concept"><p>Pasangkan suku pertama dengan suku terakhir, suku kedua dengan suku kedua dari belakang, dan seterusnya. Semua pasangan bernilai sama!</p><div class='rule'>\(S=\dfrac{(\text{awal}+\text{akhir})\times\text{banyak suku}}{2}\)</div><div class='rule'>\(\text{banyak suku}=\dfrac{\text{akhir}-\text{awal}}{\text{beda}}+1\)</div><div class='ex'><span class='tag'>Contoh</span> \(1+2+\dots+100\) <span class='arr'>→</span> \(\dfrac{(1+100)\times 100}{2}=5{.}050\)</div><div class='ex'><span class='tag'>Contoh</span> \(5+10+\dots+100\) <span class='arr'>→</span> \(20\text{ suku},\ \dfrac{105\times 20}{2}=1{.}050\)</div></div>
+<h4>Ayo coba! Soal 41–60</h4>
+<div class="grid"><div class="pb" data-a="5050">
+<div class="pq"><span class="no">41</span><div class="qt">\(1+2+3+\dots+100\)</div></div>
+<div class="row"><input id="in-t3-1" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 41"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(100-1+1 = 100\).</li><li>Pasangkan suku pertama dengan terakhir: \(1+100 = 101\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{101\times 100}{2} = 5{.}050\)</li></ol></details>
+</div><div class="pb" data-a="1275">
+<div class="pq"><span class="no">42</span><div class="qt">\(1+2+3+\dots+50\)</div></div>
+<div class="row"><input id="in-t3-2" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 42"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(50-1+1 = 50\).</li><li>Pasangkan suku pertama dengan terakhir: \(1+50 = 51\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{51\times 50}{2} = 1{.}275\)</li></ol></details>
+</div><div class="pb" data-a="410">
+<div class="pq"><span class="no">43</span><div class="qt">\(11+12+13+\dots+30\)</div></div>
+<div class="row"><input id="in-t3-3" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 43"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(30-11+1 = 20\).</li><li>Pasangkan suku pertama dengan terakhir: \(11+30 = 41\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{41\times 20}{2} = 410\)</li></ol></details>
+</div><div class="pb" data-a="820">
+<div class="pq"><span class="no">44</span><div class="qt">Jumlah semua bilangan asli dari 1 sampai 40 adalah …</div></div>
+<div class="row"><input id="in-t3-4" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 44"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(40-1+1 = 40\).</li><li>Pasangkan suku pertama dengan terakhir: \(1+40 = 41\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{41\times 40}{2} = 820\)</li></ol></details>
+</div><div class="pb" data-a="20100">
+<div class="pq"><span class="no">45</span><div class="qt">\(1+2+3+\dots+200\)</div></div>
+<div class="row"><input id="in-t3-5" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 45"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(200-1+1 = 200\).</li><li>Pasangkan suku pertama dengan terakhir: \(1+200 = 201\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{201\times 200}{2} = 20{.}100\)</li></ol></details>
+</div><div class="pb" data-a="2500">
+<div class="pq"><span class="no">46</span><div class="qt">\(1+3+5+\dots+99\)</div></div>
+<div class="row"><input id="in-t3-6" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 46"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(\dfrac{99-1}{2}+1 = 50\).</li><li>Jumlah \(n\) bilangan ganjil pertama = \(n^2\).</li><li>\(S = 50^2 = 2{.}500\). (Cek Gauss: \(\dfrac{(1+99)\times 50}{2} = 2{.}500\) ✓)</li></ol></details>
+</div><div class="pb" data-a="2550">
+<div class="pq"><span class="no">47</span><div class="qt">\(2+4+6+\dots+100\)</div></div>
+<div class="row"><input id="in-t3-7" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 47"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bedanya \(2\). Banyak suku: \(\dfrac{100-2}{2}+1 = 50\).</li><li>Pasangkan suku pertama dengan terakhir: \(2+100 = 102\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{102\times 50}{2} = 2{.}550\)</li></ol></details>
+</div><div class="pb" data-a="1050">
+<div class="pq"><span class="no">48</span><div class="qt">\(5+10+15+\dots+100\)</div></div>
+<div class="row"><input id="in-t3-8" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 48"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bedanya \(5\). Banyak suku: \(\dfrac{100-5}{5}+1 = 20\).</li><li>Pasangkan suku pertama dengan terakhir: \(5+100 = 105\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{105\times 20}{2} = 1{.}050\)</li></ol></details>
+</div><div class="pb" data-a="120">
+<div class="pq"><span class="no">49</span><div class="qt">Kaleng disusun membentuk segitiga: baris paling atas 1 kaleng, baris berikutnya 2, 3, dan seterusnya sampai baris paling bawah 15 kaleng. Banyak kaleng seluruhnya …</div></div>
+<div class="row"><input id="in-t3-9" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 49"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(15-1+1 = 15\).</li><li>Pasangkan suku pertama dengan terakhir: \(1+15 = 16\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{16\times 15}{2} = 120\)</li></ol></details>
+</div><div class="pb" data-a="1470">
+<div class="pq"><span class="no">50</span><div class="qt">\(7+14+21+\dots+140\)</div></div>
+<div class="row"><input id="in-t3-10" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 50"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bedanya \(7\). Banyak suku: \(\dfrac{140-7}{7}+1 = 20\).</li><li>Pasangkan suku pertama dengan terakhir: \(7+140 = 147\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{147\times 20}{2} = 1{.}470\)</li></ol></details>
+</div><div class="pb" data-a="800">
+<div class="pq"><span class="no">51</span><div class="qt">\(21+23+25+\dots+59\)</div></div>
+<div class="row"><input id="in-t3-11" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 51"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bedanya \(2\). Banyak suku: \(\dfrac{59-21}{2}+1 = 20\).</li><li>Pasangkan suku pertama dengan terakhir: \(21+59 = 80\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{80\times 20}{2} = 800\)</li></ol></details>
+</div><div class="pb" data-a="1275">
+<div class="pq"><span class="no">52</span><div class="qt">\(3+7+11+\dots+99\)</div></div>
+<div class="row"><input id="in-t3-12" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 52"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bedanya \(4\). Banyak suku: \(\dfrac{99-3}{4}+1 = 25\).</li><li>Pasangkan suku pertama dengan terakhir: \(3+99 = 102\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{102\times 25}{2} = 1{.}275\)</li></ol></details>
+</div><div class="pb" data-a="15050">
+<div class="pq"><span class="no">53</span><div class="qt">\(101+102+103+\dots+200\)</div></div>
+<div class="row"><input id="in-t3-13" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 53"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(200-101+1 = 100\).</li><li>Pasangkan suku pertama dengan terakhir: \(101+200 = 301\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{301\times 100}{2} = 15{.}050\)</li></ol></details>
+</div><div class="pb" data-a="5100">
+<div class="pq"><span class="no">54</span><div class="qt">\(4+8+12+\dots+200\)</div></div>
+<div class="row"><input id="in-t3-14" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 54"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bedanya \(4\). Banyak suku: \(\dfrac{200-4}{4}+1 = 50\).</li><li>Pasangkan suku pertama dengan terakhir: \(4+200 = 204\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{204\times 50}{2} = 5{.}100\)</li></ol></details>
+</div><div class="pb" data-a="551">
+<div class="pq"><span class="no">55</span><div class="qt">\(2+5+8+\dots+56\)</div></div>
+<div class="row"><input id="in-t3-15" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 55"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bedanya \(3\). Banyak suku: \(\dfrac{56-2}{3}+1 = 19\).</li><li>Pasangkan suku pertama dengan terakhir: \(2+56 = 58\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{58\times 19}{2} = 551\)</li></ol></details>
+</div><div class="pb" data-a="500500">
+<div class="pq"><span class="no">56</span><div class="qt">\(1+2+3+\dots+1{.}000\)</div></div>
+<div class="row"><input id="in-t3-16" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 56"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(1{.}000-1+1 = 1{.}000\).</li><li>Pasangkan suku pertama dengan terakhir: \(1+1{.}000 = 1{.}001\). Semua pasangan bernilai sama.</li><li>\(S = \dfrac{(\text{awal}+\text{akhir})\times \text{banyak}}{2} = \dfrac{1{.}001\times 1{.}000}{2} = 500{.}500\)</li></ol></details>
+</div><div class="pb" data-a="25">
+<div class="pq"><span class="no">57</span><div class="qt">Banyak suku pada barisan \(5, 9, 13, \dots, 101\) adalah …</div></div>
+<div class="row"><input id="in-t3-17" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 57"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Bedanya \(4\).</li><li>Banyak suku = \(\dfrac{\text{akhir}-\text{awal}}{\text{beda}}+1\).</li><li>\(\dfrac{101-5}{4}+1 = \dfrac{96}{4}+1 = 24+1 = 25\)</li></ol></details>
+</div><div class="pb" data-a="3775">
+<div class="pq"><span class="no">58</span><div class="qt">\((1+2+\dots+100) - (1+2+\dots+50)\)</div></div>
+<div class="row"><input id="in-t3-18" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 58"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(1+2+\dots+100 = \dfrac{101\times 100}{2} = 5{.}050\)</li><li>\(1+2+\dots+50 = \dfrac{51\times 50}{2} = 1{.}275\)</li><li>\(5{.}050 - 1{.}275 = 3{.}775\)</li><li>Ini sama dengan \(51+52+\dots+100 = \dfrac{151\times 50}{2} = 3{.}775\) ✓</li></ol></details>
+</div><div class="pb" data-a="20">
+<div class="pq"><span class="no">59</span><div class="qt">Jika \(1+2+3+\dots+n = 210\), nilai \(n\) adalah …</div></div>
+<div class="row"><input id="in-t3-19" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 59"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(\dfrac{n\times(n+1)}{2} = 210 \Rightarrow n\times(n+1) = 420\).</li><li>Cari dua bilangan berurutan yang hasil kalinya 420: \(20\times 21 = 420\).</li><li>Jadi \(n = 20\).</li></ol></details>
+</div><div class="pb" data-a="10000">
+<div class="pq"><span class="no">60</span><div class="qt">\(1+2+\dots+99+100+99+\dots+2+1\)</div></div>
+<div class="row"><input id="in-t3-20" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 60"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>\(1+2+\dots+99 = \dfrac{100\times 99}{2} = 4{.}950\) (muncul dua kali).</li><li>\(4{.}950 + 100 + 4{.}950 = 10{.}000\)</li><li>Pola cantik: \(1+2+\dots+n+\dots+2+1 = n^2\), jadi \(100^2 = 10{.}000\).</li></ol></details>
+</div></div>
+</div></section><section id="t4" class="sec"><div class="wrap">
+<h2>Selang-seling</h2>
+<div class="concept"><p>Pada deret yang tandanya bergantian (+, −, +, −), jangan hitung satu per satu. <b>Kelompokkan</b> suku-suku sehingga tiap kelompok bernilai sama, lalu hitung banyak kelompoknya.</p><div class='rule'>\(\text{hasil}=\text{banyak kelompok}\times\text{nilai satu kelompok}\)</div><p>Jika banyak suku ganjil, ada satu suku <b>sisa</b> yang ditambahkan di akhir.</p><div class='ex'><span class='tag'>Contoh</span> \(100-99+98-97+\dots+2-1\) <span class='arr'>→</span> \(50\text{ pasangan}\times 1=50\)</div><div class='ex'><span class='tag'>Contoh</span> \(1-2+3-\dots+99\) <span class='arr'>→</span> \(49\times(-1)+99=50\)</div></div>
+<h4>Ayo coba! Soal 61–80</h4>
+<div class="grid"><div class="pb" data-a="5">
+<div class="pq"><span class="no">61</span><div class="qt">\(10-9+8-7+6-5+4-3+2-1\)</div></div>
+<div class="row"><input id="in-t4-1" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 61"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Kelompokkan berpasangan: \((10-9)+(8-7)+(6-5)+(4-3)+(2-1)\).</li><li>Setiap pasangan bernilai \(1\), ada \(5\) pasangan.</li><li>Hasil: \(5\times 1 = 5\)</li></ol></details>
+</div><div class="pb" data-a="50">
+<div class="pq"><span class="no">62</span><div class="qt">\(100-99+98-97+\dots+2-1\)</div></div>
+<div class="row"><input id="in-t4-2" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 62"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(100\), jadi ada \(50\) pasangan.</li><li>Kelompokkan: \((100-99)+(98-97)+\dots+(2-1)\). Tiap pasangan bernilai \(1\).</li><li>Hasil: \(50\times (1) = 50\)</li></ol></details>
+</div><div class="pb" data-a="25">
+<div class="pq"><span class="no">63</span><div class="qt">\(50-49+48-47+\dots+2-1\)</div></div>
+<div class="row"><input id="in-t4-3" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 63"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(50\), jadi ada \(25\) pasangan.</li><li>Kelompokkan: \((50-49)+(48-47)+\dots+(2-1)\). Tiap pasangan bernilai \(1\).</li><li>Hasil: \(25\times (1) = 25\)</li></ol></details>
+</div><div class="pb" data-a="-50">
+<div class="pq"><span class="no">64</span><div class="qt">\(1-2+3-4+\dots+99-100\)</div></div>
+<div class="row"><input id="in-t4-4" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 64"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(100\), jadi ada \(50\) pasangan.</li><li>Kelompokkan: \((1-2)+(3-4)+\dots+(99-100)\). Tiap pasangan bernilai \(-1\).</li><li>Hasil: \(50\times (-1) = -50\)</li></ol></details>
+</div><div class="pb" data-a="50">
+<div class="pq"><span class="no">65</span><div class="qt">\(1-2+3-4+\dots+97-98+99\)</div></div>
+<div class="row"><input id="in-t4-5" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 65"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Ada 99 suku. Pasangkan 98 suku pertama, sisakan 99 di akhir.</li><li>\((1-2)+(3-4)+\dots+(97-98)\) = 49 pasangan × \((-1)\) = \(-49\).</li><li>\(-49 + 99 = 50\)</li></ol></details>
+</div><div class="pb" data-a="-50">
+<div class="pq"><span class="no">66</span><div class="qt">\(2-4+6-8+\dots+98-100\)</div></div>
+<div class="row"><input id="in-t4-6" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 66"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(50\), jadi ada \(25\) pasangan.</li><li>Kelompokkan: \((2-4)+(6-8)+\dots+(98-100)\). Tiap pasangan bernilai \(-2\).</li><li>Hasil: \(25\times (-2) = -50\)</li></ol></details>
+</div><div class="pb" data-a="-50">
+<div class="pq"><span class="no">67</span><div class="qt">\(1-3+5-7+\dots+97-99\)</div></div>
+<div class="row"><input id="in-t4-7" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 67"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(50\), jadi ada \(25\) pasangan.</li><li>Kelompokkan: \((1-3)+(5-7)+\dots+(97-99)\). Tiap pasangan bernilai \(-2\).</li><li>Hasil: \(25\times (-2) = -50\)</li></ol></details>
+</div><div class="pb" data-a="50">
+<div class="pq"><span class="no">68</span><div class="qt">\(99-97+95-93+\dots+3-1\)</div></div>
+<div class="row"><input id="in-t4-8" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 68"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(50\), jadi ada \(25\) pasangan.</li><li>Kelompokkan: \((99-97)+(95-93)+\dots+(3-1)\). Tiap pasangan bernilai \(2\).</li><li>Hasil: \(25\times (2) = 50\)</li></ol></details>
+</div><div class="pb" data-a="-50">
+<div class="pq"><span class="no">69</span><div class="qt">\(5-10+15-20+\dots+95-100\)</div></div>
+<div class="row"><input id="in-t4-9" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 69"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(20\), jadi ada \(10\) pasangan.</li><li>Kelompokkan: \((5-10)+(15-20)+\dots+(95-100)\). Tiap pasangan bernilai \(-5\).</li><li>Hasil: \(10\times (-5) = -50\)</li></ol></details>
+</div><div class="pb" data-a="1013">
+<div class="pq"><span class="no">70</span><div class="qt">\(2{.}026-2{.}025+2{.}024-2{.}023+\dots+2-1\)</div></div>
+<div class="row"><input id="in-t4-10" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 70"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Banyak suku: \(2026\), jadi ada \(1013\) pasangan.</li><li>Kelompokkan: \((2{.}026-2{.}025)+\dots+(2-1)\). Tiap pasangan bernilai \(1\).</li><li>Hasil: \(1{.}013\times 1 = 1{.}013\)</li></ol></details>
+</div><div class="pb" data-a="-51">
+<div class="pq"><span class="no">71</span><div class="qt">\(1-4+7-10+\dots+97-100\)</div></div>
+<div class="row"><input id="in-t4-11" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 71"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Suku-suku: 1, 4, 7, …, 100 (beda 3). Banyak suku: \(\dfrac{100-1}{3}+1 = 34\).</li><li>Banyak suku: \(34\), jadi ada \(17\) pasangan.</li><li>Kelompokkan: \((1-4)+(7-10)+\dots+(97-100)\). Tiap pasangan bernilai \(-3\).</li><li>Hasil: \(17\times (-3) = -51\)</li></ol></details>
+</div><div class="pb" data-a="-50">
+<div class="pq"><span class="no">72</span><div class="qt">\((1+3+5+\dots+99)-(2+4+6+\dots+100)\)</div></div>
+<div class="row"><input id="in-t4-12" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 72"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Kedua kelompok punya 50 suku. Pasangkan suku ke-1 dengan ke-1, ke-2 dengan ke-2, dst.</li><li>\((1-2)+(3-4)+\dots+(99-100)\) = 50 pasangan × \((-1)\).</li><li>Hasil: \(-50\)</li></ol></details>
+</div><div class="pb" data-a="-100">
+<div class="pq"><span class="no">73</span><div class="qt">\(1+2-3-4+5+6-7-8+\dots+97+98-99-100\)</div></div>
+<div class="row"><input id="in-t4-13" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 73"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Polanya berulang tiap 4 suku: \(+\,+\,-\,-\).</li><li>Satu kelompok: \(1+2-3-4 = -4\), \(5+6-7-8 = -4\), dan seterusnya.</li><li>Ada \(100:4 = 25\) kelompok, jadi \(25\times(-4) = -100\)</li></ol></details>
+</div><div class="pb" data-a="100">
+<div class="pq"><span class="no">74</span><div class="qt">\(100+99-98-97+96+95-94-93+\dots+4+3-2-1\)</div></div>
+<div class="row"><input id="in-t4-14" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 74"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Kelompokkan tiap 4 suku: \((100+99-98-97) = 4\), \((96+95-94-93) = 4\), …</li><li>Ada \(100:4 = 25\) kelompok.</li><li>Hasil: \(25\times 4 = 100\)</li></ol></details>
+</div><div class="pb" data-a="1584">
+<div class="pq"><span class="no">75</span><div class="qt">\(1+2-3+4+5-6+7+8-9+\dots+97+98-99\)</div></div>
+<div class="row"><input id="in-t4-15" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 75"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Kelompokkan tiap 3 suku: \((1+2-3)+(4+5-6)+(7+8-9)+\dots+(97+98-99)\).</li><li>Nilai tiap kelompok: \(0, 3, 6, 9, \dots\) (naik 3). Ada \(99:3 = 33\) kelompok.</li><li>Kelompok terakhir: \(97+98-99 = 96\).</li><li>Jumlah dengan Gauss: \(\dfrac{(0+96)\times 33}{2} = 48\times 33 = 1{.}584\)</li></ol></details>
+</div><div class="pb" data-a="380">
+<div class="pq"><span class="no">76</span><div class="qt">\(1+2+3-4+5+6+7-8+\dots+37+38+39-40\)</div></div>
+<div class="row"><input id="in-t4-16" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 76"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Kelompokkan tiap 4 suku: \((1+2+3-4) = 2\), \((5+6+7-8) = 10\), \((9+10+11-12) = 18\), … (naik 8).</li><li>Ada \(40:4 = 10\) kelompok. Kelompok terakhir: \(37+38+39-40 = 74\).</li><li>Jumlah dengan Gauss: \(\dfrac{(2+74)\times 10}{2} = 380\)</li></ol></details>
+</div><div class="pb" data-a="210">
+<div class="pq"><span class="no">77</span><div class="qt">\(20^2-19^2+18^2-17^2+\dots+2^2-1^2\)</div></div>
+<div class="row"><input id="in-t4-17" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 77"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pasangkan dua-dua dan pakai selisih kuadrat: \(20^2-19^2 = (20+19)(20-19) = 20+19\).</li><li>Begitu juga \(18^2-17^2 = 18+17\), dst. Semua pasangan berubah jadi penjumlahan biasa!</li><li>Jadi soalnya sama dengan \(20+19+18+\dots+2+1\).</li><li>Gauss: \(\dfrac{20\times 21}{2} = 210\)</li></ol></details>
+</div><div class="pb" data-a="465">
+<div class="pq"><span class="no">78</span><div class="qt">\(30^2-29^2+28^2-27^2+\dots+2^2-1^2\)</div></div>
+<div class="row"><input id="in-t4-18" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 78"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pasangkan dua-dua dan pakai selisih kuadrat: \(30^2-29^2 = (30+29)(30-29) = 30+29\).</li><li>Begitu juga \(28^2-27^2 = 28+27\), dst. Semua pasangan berubah jadi penjumlahan biasa!</li><li>Jadi soalnya sama dengan \(30+29+28+\dots+2+1\).</li><li>Gauss: \(\dfrac{30\times 31}{2} = 465\)</li></ol></details>
+</div><div class="pb" data-a="5050">
+<div class="pq"><span class="no">79</span><div class="qt">\(100^2-99^2+98^2-97^2+\dots+2^2-1^2\)</div></div>
+<div class="row"><input id="in-t4-19" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 79"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pasangkan dua-dua dan pakai selisih kuadrat: \(100^2-99^2 = (100+99)(100-99) = 100+99\).</li><li>Begitu juga \(98^2-97^2 = 98+97\), dst. Semua pasangan berubah jadi penjumlahan biasa!</li><li>Jadi soalnya sama dengan \(100+99+98+\dots+2+1\).</li><li>Gauss: \(\dfrac{100\times 101}{2} = 5{.}050\)</li></ol></details>
+</div><div class="pb" data-a="-1013">
+<div class="pq"><span class="no">80</span><div class="qt">\(1-2+3-4+5-\dots+2{.}025-2{.}026\)</div></div>
+<div class="row"><input id="in-t4-20" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 80"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Ada 2.026 suku, jadi \(2{.}026:2 = 1{.}013\) pasangan.</li><li>Tiap pasangan \((1-2), (3-4), \dots\) bernilai \(-1\).</li><li>Hasil: \(1{.}013\times(-1) = -1{.}013\)</li></ol></details>
+</div></div>
+</div></section><section id="t5" class="sec"><div class="wrap">
+<h2>Pecahan teleskopik</h2>
+<div class="concept"><p>Seperti teropong yang dilipat, suku-suku di tengah <b>saling menghapus</b>. Kuncinya: pecah tiap pecahan menjadi selisih dua pecahan.</p><div class='rule'>\(\dfrac{1}{n(n+1)}=\dfrac1n-\dfrac1{n+1}\)</div><div class='rule'>\(\dfrac{1}{n(n+d)}=\dfrac1d\left(\dfrac1n-\dfrac1{n+d}\right)\)</div><div class='ex'><span class='tag'>Contoh</span> \(\dfrac1{1\times2}+\dfrac1{2\times3}+\dfrac1{3\times4}\) <span class='arr'>→</span> \(1-\dfrac12+\dfrac12-\dfrac13+\dfrac13-\dfrac14=\dfrac34\)</div><div class='ex'><span class='tag'>Contoh</span> \(\dfrac12\times\dfrac23\times\dfrac34\) <span class='arr'>→</span> \(\dfrac14\ \text{(saling coret)}\)</div></div>
+<h4>Ayo coba! Soal 81–100</h4>
+<div class="grid"><div class="pb" data-a="4/5">
+<div class="pq"><span class="no">81</span><div class="qt">\(\dfrac{1}{1\times 2}+\dfrac{1}{2\times 3}+\dfrac{1}{3\times 4}+\dfrac{1}{4\times 5}\)</div></div>
+<div class="row"><input id="in-t5-1" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 81"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pecah tiap suku: \(\dfrac{1}{n\times (n+1)} = \dfrac{1}{n} - \dfrac{1}{n+1}\) (cek: \(\dfrac{1}{1}-\dfrac{1}{2} = \dfrac{1}{2}\) ✓).</li><li>Tulis ulang: \(\left(\dfrac{1}{1}-\dfrac{1}{2}\right)+\left(\dfrac{1}{2}-\dfrac{1}{3}\right)+\dots+\left(\dfrac{1}{4}-\dfrac{1}{5}\right)\).</li><li>Suku tengah saling coret, tersisa yang pertama dan terakhir: \(\dfrac{1}{1}-\dfrac{1}{5} = \dfrac{4}{5}\)</li></ol></details>
+</div><div class="pb" data-a="9/10">
+<div class="pq"><span class="no">82</span><div class="qt">\(\dfrac{1}{1\times 2}+\dfrac{1}{2\times 3}+\dots+\dfrac{1}{9\times 10}\)</div></div>
+<div class="row"><input id="in-t5-2" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 82"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pecah tiap suku: \(\dfrac{1}{n\times (n+1)} = \dfrac{1}{n} - \dfrac{1}{n+1}\) (cek: \(\dfrac{1}{1}-\dfrac{1}{2} = \dfrac{1}{2}\) ✓).</li><li>Tulis ulang: \(\left(\dfrac{1}{1}-\dfrac{1}{2}\right)+\left(\dfrac{1}{2}-\dfrac{1}{3}\right)+\dots+\left(\dfrac{1}{9}-\dfrac{1}{10}\right)\).</li><li>Suku tengah saling coret, tersisa yang pertama dan terakhir: \(\dfrac{1}{1}-\dfrac{1}{10} = \dfrac{9}{10}\)</li></ol></details>
+</div><div class="pb" data-a="99/100">
+<div class="pq"><span class="no">83</span><div class="qt">\(\dfrac{1}{1\times 2}+\dfrac{1}{2\times 3}+\dots+\dfrac{1}{99\times 100}\)</div></div>
+<div class="row"><input id="in-t5-3" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 83"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pecah tiap suku: \(\dfrac{1}{n\times (n+1)} = \dfrac{1}{n} - \dfrac{1}{n+1}\) (cek: \(\dfrac{1}{1}-\dfrac{1}{2} = \dfrac{1}{2}\) ✓).</li><li>Tulis ulang: \(\left(\dfrac{1}{1}-\dfrac{1}{2}\right)+\left(\dfrac{1}{2}-\dfrac{1}{3}\right)+\dots+\left(\dfrac{1}{99}-\dfrac{1}{100}\right)\).</li><li>Suku tengah saling coret, tersisa yang pertama dan terakhir: \(\dfrac{1}{1}-\dfrac{1}{100} = \dfrac{99}{100}\)</li></ol></details>
+</div><div class="pb" data-a="5/6">
+<div class="pq"><span class="no">84</span><div class="qt">\(\dfrac{1}{2}+\dfrac{1}{6}+\dfrac{1}{12}+\dfrac{1}{20}+\dfrac{1}{30}\)</div></div>
+<div class="row"><input id="in-t5-4" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 84"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Ubah penyebut jadi perkalian dua bilangan berurutan: \(2=1\times 2, 6=2\times 3, 12=3\times 4\), …, \(30 = 5\times 6\).</li><li>Tiap suku \(\dfrac{1}{n(n+1)} = \dfrac{1}{n}-\dfrac{1}{n+1}\), jadi suku tengah saling coret.</li><li>Tersisa: \(\dfrac{1}{1}-\dfrac{1}{6} = \dfrac{5}{6}\)</li></ol></details>
+</div><div class="pb" data-a="9/10">
+<div class="pq"><span class="no">85</span><div class="qt">\(\dfrac{1}{2}+\dfrac{1}{6}+\dfrac{1}{12}+\dfrac{1}{20}+\dots+\dfrac{1}{90}\)</div></div>
+<div class="row"><input id="in-t5-5" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 85"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Ubah penyebut jadi perkalian dua bilangan berurutan: \(2=1\times 2, 6=2\times 3, 12=3\times 4\), …, \(90 = 9\times 10\).</li><li>Tiap suku \(\dfrac{1}{n(n+1)} = \dfrac{1}{n}-\dfrac{1}{n+1}\), jadi suku tengah saling coret.</li><li>Tersisa: \(\dfrac{1}{1}-\dfrac{1}{10} = \dfrac{9}{10}\)</li></ol></details>
+</div><div class="pb" data-a="2/5">
+<div class="pq"><span class="no">86</span><div class="qt">\(\dfrac{1}{2\times 3}+\dfrac{1}{3\times 4}+\dots+\dfrac{1}{9\times 10}\)</div></div>
+<div class="row"><input id="in-t5-6" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 86"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pecah tiap suku: \(\dfrac{1}{n\times (n+1)} = \dfrac{1}{n} - \dfrac{1}{n+1}\) (cek: \(\dfrac{1}{2}-\dfrac{1}{3} = \dfrac{1}{6}\) ✓).</li><li>Tulis ulang: \(\left(\dfrac{1}{2}-\dfrac{1}{3}\right)+\left(\dfrac{1}{3}-\dfrac{1}{4}\right)+\dots+\left(\dfrac{1}{9}-\dfrac{1}{10}\right)\).</li><li>Suku tengah saling coret, tersisa yang pertama dan terakhir: \(\dfrac{1}{2}-\dfrac{1}{10} = \dfrac{2}{5}\)</li></ol></details>
+</div><div class="pb" data-a="3/20">
+<div class="pq"><span class="no">87</span><div class="qt">\(\dfrac{1}{5\times 6}+\dfrac{1}{6\times 7}+\dots+\dfrac{1}{19\times 20}\)</div></div>
+<div class="row"><input id="in-t5-7" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 87"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pecah tiap suku: \(\dfrac{1}{n\times (n+1)} = \dfrac{1}{n} - \dfrac{1}{n+1}\) (cek: \(\dfrac{1}{5}-\dfrac{1}{6} = \dfrac{1}{30}\) ✓).</li><li>Tulis ulang: \(\left(\dfrac{1}{5}-\dfrac{1}{6}\right)+\left(\dfrac{1}{6}-\dfrac{1}{7}\right)+\dots+\left(\dfrac{1}{19}-\dfrac{1}{20}\right)\).</li><li>Suku tengah saling coret, tersisa yang pertama dan terakhir: \(\dfrac{1}{5}-\dfrac{1}{20} = \dfrac{3}{20}\)</li></ol></details>
+</div><div class="pb" data-a="5/24">
+<div class="pq"><span class="no">88</span><div class="qt">\(\dfrac{1}{12}+\dfrac{1}{20}+\dfrac{1}{30}+\dfrac{1}{42}+\dfrac{1}{56}\)</div></div>
+<div class="row"><input id="in-t5-8" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 88"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Ubah penyebut jadi perkalian dua bilangan berurutan: \(12=3\times 4, 20=4\times 5, 30=5\times 6\), …, \(56 = 7\times 8\).</li><li>Tiap suku \(\dfrac{1}{n(n+1)} = \dfrac{1}{n}-\dfrac{1}{n+1}\), jadi suku tengah saling coret.</li><li>Tersisa: \(\dfrac{1}{3}-\dfrac{1}{8} = \dfrac{5}{24}\)</li></ol></details>
+</div><div class="pb" data-a="5/11">
+<div class="pq"><span class="no">89</span><div class="qt">\(\dfrac{1}{1\times 3}+\dfrac{1}{3\times 5}+\dots+\dfrac{1}{9\times 11}\)</div></div>
+<div class="row"><input id="in-t5-9" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 89"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pecah tiap suku: \(\dfrac{1}{n\times(n+2)} = \dfrac{1}{2}\left(\dfrac{1}{n}-\dfrac{1}{n+2}\right)\), karena selisih penyebutnya \(2\).</li><li>Suku tengah saling coret: \(\dfrac{1}{2}\times\left(\dfrac{1}{1}-\dfrac{1}{11}\right)\).</li><li>\(= \dfrac{1}{2}\times \dfrac{10}{11} = \dfrac{5}{11}\)</li></ol></details>
+</div><div class="pb" data-a="20/21">
+<div class="pq"><span class="no">90</span><div class="qt">\(\dfrac{2}{1\times 3}+\dfrac{2}{3\times 5}+\dots+\dfrac{2}{19\times 21}\)</div></div>
+<div class="row"><input id="in-t5-10" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 90"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pecah tiap suku: \(\dfrac{2}{n\times (n+2)} = \dfrac{1}{n} - \dfrac{1}{n+2}\) (cek: \(\dfrac{1}{1}-\dfrac{1}{3} = \dfrac{2}{3}\) ✓).</li><li>Tulis ulang: \(\left(\dfrac{1}{1}-\dfrac{1}{3}\right)+\left(\dfrac{1}{3}-\dfrac{1}{5}\right)+\dots+\left(\dfrac{1}{19}-\dfrac{1}{21}\right)\).</li><li>Suku tengah saling coret, tersisa yang pertama dan terakhir: \(\dfrac{1}{1}-\dfrac{1}{21} = \dfrac{20}{21}\)</li></ol></details>
+</div><div class="pb" data-a="50/101">
+<div class="pq"><span class="no">91</span><div class="qt">\(\dfrac{1}{1\times 3}+\dfrac{1}{3\times 5}+\dots+\dfrac{1}{99\times 101}\)</div></div>
+<div class="row"><input id="in-t5-11" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 91"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pecah tiap suku: \(\dfrac{1}{n\times(n+2)} = \dfrac{1}{2}\left(\dfrac{1}{n}-\dfrac{1}{n+2}\right)\), karena selisih penyebutnya \(2\).</li><li>Suku tengah saling coret: \(\dfrac{1}{2}\times\left(\dfrac{1}{1}-\dfrac{1}{101}\right)\).</li><li>\(= \dfrac{1}{2}\times \dfrac{100}{101} = \dfrac{50}{101}\)</li></ol></details>
+</div><div class="pb" data-a="30/31">
+<div class="pq"><span class="no">92</span><div class="qt">\(\dfrac{3}{1\times 4}+\dfrac{3}{4\times 7}+\dots+\dfrac{3}{28\times 31}\)</div></div>
+<div class="row"><input id="in-t5-12" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 92"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pecah tiap suku: \(\dfrac{3}{n\times (n+3)} = \dfrac{1}{n} - \dfrac{1}{n+3}\) (cek: \(\dfrac{1}{1}-\dfrac{1}{4} = \dfrac{3}{4}\) ✓).</li><li>Tulis ulang: \(\left(\dfrac{1}{1}-\dfrac{1}{4}\right)+\left(\dfrac{1}{4}-\dfrac{1}{7}\right)+\dots+\left(\dfrac{1}{28}-\dfrac{1}{31}\right)\).</li><li>Suku tengah saling coret, tersisa yang pertama dan terakhir: \(\dfrac{1}{1}-\dfrac{1}{31} = \dfrac{30}{31}\)</li></ol></details>
+</div><div class="pb" data-a="9/40">
+<div class="pq"><span class="no">93</span><div class="qt">\(\dfrac{1}{2\times 4}+\dfrac{1}{4\times 6}+\dots+\dfrac{1}{18\times 20}\)</div></div>
+<div class="row"><input id="in-t5-13" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 93"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pecah tiap suku: \(\dfrac{1}{n\times(n+2)} = \dfrac{1}{2}\left(\dfrac{1}{n}-\dfrac{1}{n+2}\right)\), karena selisih penyebutnya \(2\).</li><li>Suku tengah saling coret: \(\dfrac{1}{2}\times\left(\dfrac{1}{2}-\dfrac{1}{20}\right)\).</li><li>\(= \dfrac{1}{2}\times \dfrac{9}{20} = \dfrac{9}{40}\)</li></ol></details>
+</div><div class="pb" data-a="31/32">
+<div class="pq"><span class="no">94</span><div class="qt">\(\dfrac12+\dfrac14+\dfrac18+\dfrac1{16}+\dfrac1{32}\)</div></div>
+<div class="row"><input id="in-t5-14" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 94"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Setiap suku = selisih dua suku: \(\dfrac12 = 1-\dfrac12,\ \dfrac14 = \dfrac12-\dfrac14,\ \dfrac18=\dfrac14-\dfrac18\), dst.</li><li>Jumlahnya: \(\left(1-\dfrac12\right)+\left(\dfrac12-\dfrac14\right)+\dots+\left(\dfrac1{16}-\dfrac1{32}\right)\).</li><li>Suku tengah saling coret: \(1-\dfrac1{32} = \dfrac{31}{32}\)</li></ol></details>
+</div><div class="pb" data-a="1/10">
+<div class="pq"><span class="no">95</span><div class="qt">\(\left(1-\dfrac12\right)\left(1-\dfrac13\right)\left(1-\dfrac14\right)\dots\left(1-\dfrac1{10}\right)\)</div></div>
+<div class="row"><input id="in-t5-15" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 95"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Hitung isi kurung dulu: \(\dfrac12\times\dfrac23\times\dfrac34\times\dots\times\dfrac9{10}\).</li><li>Pembilang tiap pecahan mencoret penyebut pecahan sebelumnya (2 dengan 2, 3 dengan 3, …).</li><li>Tersisa pembilang pertama dan penyebut terakhir: \(\dfrac{1}{10}\)</li></ol></details>
+</div><div class="pb" data-a="5">
+<div class="pq"><span class="no">96</span><div class="qt">\(\left(1+\dfrac12\right)\left(1+\dfrac13\right)\dots\left(1+\dfrac19\right)\)</div></div>
+<div class="row"><input id="in-t5-16" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 96"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Ubah: \(\dfrac32\times\dfrac43\times\dfrac54\times\dots\times\dfrac{10}9\).</li><li>Saling coret (3 dengan 3, 4 dengan 4, …, 9 dengan 9).</li><li>Tersisa \(\dfrac{10}{2} = 5\)</li></ol></details>
+</div><div class="pb" data-a="100">
+<div class="pq"><span class="no">97</span><div class="qt">\(\left(1+\dfrac11\right)\left(1+\dfrac12\right)\left(1+\dfrac13\right)\dots\left(1+\dfrac1{99}\right)\)</div></div>
+<div class="row"><input id="in-t5-17" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 97"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Ubah: \(\dfrac21\times\dfrac32\times\dfrac43\times\dots\times\dfrac{100}{99}\).</li><li>Semua saling coret kecuali \(100\) (pembilang terakhir) dan \(1\) (penyebut pertama).</li><li>Hasil: \(\dfrac{100}{1} = 100\)</li></ol></details>
+</div><div class="pb" data-a="11/20">
+<div class="pq"><span class="no">98</span><div class="qt">\(\left(1-\dfrac1{2^2}\right)\left(1-\dfrac1{3^2}\right)\dots\left(1-\dfrac1{10^2}\right)\)</div></div>
+<div class="row"><input id="in-t5-18" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 98"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Pakai selisih kuadrat: \(1-\dfrac1{n^2} = \dfrac{n^2-1}{n^2} = \dfrac{(n-1)(n+1)}{n\times n} = \dfrac{n-1}{n}\times\dfrac{n+1}{n}\).</li><li>Kumpulkan dua kelompok: \(\left(\dfrac12\times\dfrac23\times\dots\times\dfrac9{10}\right)\times\left(\dfrac32\times\dfrac43\times\dots\times\dfrac{11}{10}\right)\).</li><li>Kelompok pertama = \(\dfrac1{10}\), kelompok kedua = \(\dfrac{11}{2}\).</li><li>Hasil: \(\dfrac1{10}\times\dfrac{11}2 = \dfrac{11}{20}\)</li></ol></details>
+</div><div class="pb" data-a="19">
+<div class="pq"><span class="no">99</span><div class="qt">Jika \(\dfrac1{1\times2}+\dfrac1{2\times3}+\dots+\dfrac1{n\times(n+1)} = \dfrac{19}{20}\), nilai \(n\) adalah …</div></div>
+<div class="row"><input id="in-t5-19" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 99"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Jumlah teleskopik ini selalu \(1-\dfrac1{n+1} = \dfrac{n}{n+1}\).</li><li>\(\dfrac{n}{n+1} = \dfrac{19}{20}\), jadi \(n = 19\).</li></ol></details>
+</div><div class="pb" data-a="2025">
+<div class="pq"><span class="no">100</span><div class="qt">\(2{.}026\times\left(\dfrac1{1\times2}+\dfrac1{2\times3}+\dots+\dfrac1{2{.}025\times2{.}026}\right)\)</div></div>
+<div class="row"><input id="in-t5-20" inputmode="text" autocomplete="off" placeholder="Jawabanmu" aria-label="Jawaban soal 100"><button class="ck" type="button">Cek</button><span class="fb" aria-live="polite"></span></div>
+<details><summary>Lihat pembahasan</summary><ol><li>Isi kurung (teleskopik): \(1-\dfrac1{2{.}026} = \dfrac{2{.}025}{2{.}026}\).</li><li>Kalikan: \(2{.}026\times\dfrac{2{.}025}{2{.}026} = 2{.}025\)</li></ol></details>
+</div></div>
+</div></section>
+</main>
+
+<style>
+footer{padding:28px 0;font-size:14px;opacity:.7}
+dialog{border:0;border-radius:24px;padding:0;max-width:min(520px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#1b1b3acc}
+.mh{background:var(--sun);color:var(--sunink);padding:22px 26px}
+.mh h2{font-size:32px}
+.mb{padding:20px 26px 26px}
+.mb ol{margin:0 0 20px;padding:0;list-style:none;counter-reset:r}
+.mb li{counter-increment:r;display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-weight:700}
+.mb li::before{content:counter(r);flex:none;width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:800}
+.mb button{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--sunink);color:var(--sun);font-weight:800;font-size:17px;cursor:pointer}
+</style>
+<footer><div class="wrap">Tulis jawaban berupa bilangan bulat (contoh: 7400 atau 7.400) atau pecahan (contoh: 99/100). Bilangan negatif pakai tanda minus (contoh: -50).</div></footer>
+
+<dialog id="rules" aria-labelledby="rulesTitle">
+<div class="mh"><h2 id="rulesTitle">Aturan kelas</h2></div>
+<div class="mb">
+<ol>
+<li>Berbicara secara bergantian</li>
+<li>Meminta izin jika ingin meninggalkan kelas</li>
+<li>Menyalakan kamera dan mikrofon jika diperlukan</li>
+</ol>
+<button type="button" id="rulesOk">Siap, saya mengerti!</button>
+</div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js"></script>
+<script>
+{
+  const dlg = document.getElementById('rules');
+  const openR = () => { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } };
+  document.getElementById('rulesBtn').addEventListener('click', openR);
+  document.getElementById('rulesOk').addEventListener('click', () => dlg.close());
+  openR();
+
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [{left: '\\(', right: '\\)', display: false}],
+      throwOnError: false
+    });
+  }
+
+  const val = s => {
+    s = String(s).trim().replace(/\s+/g, '').replace(/[−–]/g, '-');
+    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '');
+    s = s.replace(',', '.');
+    if (s.includes('/')) {
+      const [a, b] = s.split('/');
+      if (a === '' || b === '') return NaN;
+      return Number(a) / Number(b);
+    }
+    return s === '' ? NaN : Number(s);
+  };
+  const score = document.getElementById('score');
+  const count = () => { score.textContent = document.querySelectorAll('main section[id^="t"] .pb.ok').length; };
+  const check = pb => {
+    const inp = pb.querySelector('input'), fb = pb.querySelector('.fb');
+    const x = val(inp.value), a = val(pb.dataset.a);
+    pb.classList.remove('ok', 'no');
+    if (inp.value.trim() === '') { fb.textContent = ''; count(); return; }
+    if (Number.isNaN(x)) { fb.textContent = 'Format belum tepat'; pb.classList.add('no'); count(); return; }
+    if (Math.abs(x - a) < 1e-9) { fb.textContent = 'Benar!'; pb.classList.add('ok'); }
+    else { fb.textContent = 'Coba lagi'; pb.classList.add('no'); }
+    count();
+  };
+  document.querySelectorAll('.pb').forEach(pb => {
+    pb.querySelector('.ck').addEventListener('click', () => check(pb));
+    pb.querySelector('input').addEventListener('keydown', e => { if (e.key === 'Enter') check(pb); });
+    pb.querySelector('input').addEventListener('change', () => { if (pb.classList.contains('ok') || pb.classList.contains('no')) check(pb); });
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
